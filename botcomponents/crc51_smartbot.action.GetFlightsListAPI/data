@@ -1,0 +1,10 @@
+kind: TaskDialog
+outputs:
+  - propertyName: flightlist
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: fb69323f-1740-cf79-02d5-1b804c53a4d2
+
+outputMode: All
+triggerCondition: false

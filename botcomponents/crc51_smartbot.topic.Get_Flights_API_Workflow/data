@@ -1,0 +1,1561 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Source_GetFlightsWorkflow
+    description: Source for Get Flight Workflow
+    shouldPromptUser: false
+    inputSettings:
+      repeatCount: 0
+      defaultValue: Request_Detection_Workflow
+
+modelDescription: This is used for getting flights information
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: GetFlights
+
+  actions:
+    - kind: BeginDialog
+      id: X6xmNw
+      input:
+        binding:
+          SkipNeedRefresh: true
+
+      dialog: crc51_smartbot.topic.RefreshToken
+
+    - kind: ConditionGroup
+      id: conditionGroup_iM4yon
+      conditions:
+        - id: conditionItem_T5hrki
+          condition: =Topic.Source_GetFlightsWorkflow = "Request_Detection_Workflow"
+          actions:
+            - kind: GotoAction
+              id: JUosGL
+              actionId: setVariable_sARlbP
+
+            - kind: Question
+              id: TTbOQh
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Topic.User_response_Get_Flights
+              prompt: Okay Let me know the Origin, Destination and Date of when you are looking for a flight
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: IWJwvi
+              displayName: Get Flights Details
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.User_response_Get_Flights
+
+              output:
+                binding:
+                  predictionOutput: Topic.AI_response
+
+              aIModelId: 9083c7c4-c48a-4848-af40-6588bfdd8a3c
+
+            - kind: SetVariable
+              id: setVariable_2gmQjR
+              variable: Global.UserRequestTimeOfDay
+              value: =Topic.AI_response.structuredOutput.structuredOutput.Time_of_day
+
+            - kind: SetVariable
+              id: setVariable_mdkiZa
+              variable: Global.User_Date_request
+              value: =Topic.AI_response.structuredOutput.structuredOutput.departure_date
+
+            - kind: SetVariable
+              id: setVariable_F74Chl
+              variable: Global.User_Destination_Request
+              value: =Topic.AI_response.structuredOutput.structuredOutput.destination_city
+
+            - kind: SetVariable
+              id: setVariable_dFbVlZ
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.AI_response.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: SetVariable
+              id: setVariable_zCywiE
+              variable: Global.User_Origin_Request
+              value: =Topic.AI_response.structuredOutput.structuredOutput.departure_city
+
+            - kind: SetVariable
+              id: setVariable_EImK9P
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.AI_response.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: SetVariable
+              id: setVariable_sARlbP
+              variable: Global.UserRequestTimeOfDay
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_r0naaT
+              variable: Global.User_Date_request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_k6pQYm
+              variable: Global.User_Destination_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_WGfa9w
+              variable: Global.User_Destination_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_c82KRT
+              variable: Global.User_Origin_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_BLJduL
+              variable: Global.User_Origin_Request
+              value: NA
+
+            - kind: ConditionGroup
+              id: 4HIw6j
+              conditions:
+                - id: 5nie7f
+                  condition: =Global.User_Origin_IATA_Request = "NA" || IsBlank(Global.User_Origin_IATA_Request)
+                  actions:
+                    - kind: Question
+                      id: qql2xT
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: init:Topic.Var1
+                      prompt: Please specify the origin airport or city.
+                      entity: StringPrebuiltEntity
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: j6n9nK
+                      latencyMessageSettings:
+                        allowLatencyMessage: false
+
+                      input:
+                        binding:
+                          UserInput: =Topic.Var1
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.Var2
+
+                      aIModelId: 46761c16-33f8-44de-b1ed-4824c9e119e0
+
+                    - kind: ConditionGroup
+                      id: SER0ux
+                      conditions:
+                        - id: FGqJ5R
+                          condition: =Topic.Var2.structuredOutput.structuredOutput.departure_city_code = "NA"
+                          actions:
+                            - kind: Question
+                              id: question_VatVtJ
+                              interruptionPolicy:
+                                allowInterruption: true
+
+                              variable: Topic.Var1
+                              prompt: Sorry I couldn't understand the origin name?  Please give me the origin again.
+                              entity:
+                                kind: StringPrebuiltEntity
+                                sensitivityLevel: None
+
+                            - kind: GotoAction
+                              id: wOkG7O
+                              actionId: j6n9nK
+
+                    - kind: SetVariable
+                      id: fLonz5
+                      variable: Global.User_Origin_Request
+                      value: =Topic.Var2.structuredOutput.structuredOutput.departure_city
+
+                    - kind: SetVariable
+                      id: xWIB4J
+                      variable: Global.User_Origin_IATA_Request
+                      value: =Topic.Var2.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: ConditionGroup
+              id: EKtcKb
+              conditions:
+                - id: lV8ivT
+                  condition: =Global.User_Destination_IATA_Request = "NA" || IsBlank(Global.User_Destination_IATA_Request)
+                  actions:
+                    - kind: Question
+                      id: B7qehh
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var3
+                      prompt: Kindly share the destination city or airport code.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: 8ezwjc
+                      input:
+                        binding:
+                          UserInput: =Topic.Var3
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.Var5
+
+                      aIModelId: 4adafea9-929d-4568-b2e4-ac8446070aaf
+
+                    - kind: ConditionGroup
+                      id: mxdaBs
+                      conditions:
+                        - id: slmYsU
+                          condition: =Topic.Var5.structuredOutput.structuredOutput.destination_city_code = "NA"
+                          actions:
+                            - kind: Question
+                              id: question_XBl2zT
+                              interruptionPolicy:
+                                allowInterruption: true
+
+                              variable: Topic.Var3
+                              prompt: Sorry, I couldn’t find the destination information. Kindly share the arrival city or airport code.
+                              entity: StringPrebuiltEntity
+
+                            - kind: GotoAction
+                              id: m9jlUL
+                              actionId: 8ezwjc
+
+                    - kind: SetVariable
+                      id: Az1yGp
+                      variable: Global.User_Destination_Request
+                      value: =Topic.Var5.structuredOutput.structuredOutput.destination_city
+
+                    - kind: SetVariable
+                      id: kWrX5W
+                      variable: Global.User_Destination_IATA_Request
+                      value: =Topic.Var5.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: ConditionGroup
+              id: RQPxhS
+              conditions:
+                - id: TTxXVW
+                  condition: =Global.User_Date_request = "NA" || IsBlank(Global.User_Date_request)
+                  actions:
+                    - kind: Question
+                      id: 6bFjJT
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var6
+                      prompt: Could you please provide the shipment date?
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: invokeAIBuilderModelAction_JEjxwZ
+                      input:
+                        binding:
+                          Text_20input: =Topic.Var6
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.GetDateAgainResponse
+
+                      aIModelId: 0d48f204-2926-4e64-8931-f62bcd46d776
+
+                    - kind: ConditionGroup
+                      id: IS7GXg
+                      conditions:
+                        - id: LVSpLV
+                          condition: =Topic.GetDateAgainResponse.structuredOutput.date = "NA"
+                          actions:
+                            - kind: Question
+                              id: question_RN0udq
+                              interruptionPolicy:
+                                allowInterruption: true
+
+                              variable: Topic.Var6
+                              prompt: Sorry, the shipment date appears to be missing or invalid. Please provide a valid date.
+                              entity:
+                                kind: StringPrebuiltEntity
+                                sensitivityLevel: None
+
+                            - kind: GotoAction
+                              id: TFGW8Q
+                              actionId: invokeAIBuilderModelAction_JEjxwZ
+
+                        - id: conditionItem_YDCWjW
+                          condition: =DateValue(Topic.GetDateAgainResponse.structuredOutput.date) <= Today()
+                          actions:
+                            - kind: Question
+                              id: question_odfs21
+                              interruptionPolicy:
+                                allowInterruption: true
+
+                              variable: Topic.Var6
+                              prompt: We can not query for a older date. Try with a current or future date.
+                              entity:
+                                kind: StringPrebuiltEntity
+                                sensitivityLevel: None
+
+                            - kind: GotoAction
+                              id: EbFrrt
+                              actionId: invokeAIBuilderModelAction_JEjxwZ
+
+                    - kind: SetVariable
+                      id: kGgqB0
+                      variable: Global.User_Date_request
+                      value: =Topic.GetDateAgainResponse.structuredOutput.date
+
+        - id: conditionItem_DlUuev
+          condition: =Topic.Source_GetFlightsWorkflow = "Complete_Intent_Detection_Workflow"
+          actions:
+            - kind: ConditionGroup
+              id: DjpK1l
+              conditions:
+                - id: vy7iwV
+                  condition: =IsBlank(Global.User_Origin_IATA_Request) || IsBlank(Global.User_Origin_Request)
+                  actions:
+                    - kind: Question
+                      id: EkHlLf
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var4
+                      prompt: It looks like you did not mention the Origin. Please provide one.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: cpp3xR
+                      input:
+                        binding:
+                          UserInput: =Topic.Var4
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.Var2
+
+                      aIModelId: 46761c16-33f8-44de-b1ed-4824c9e119e0
+
+                    - kind: ConditionGroup
+                      id: WQSqlC
+                      conditions:
+                        - id: mDkOKb
+                          condition: =Topic.Var2.structuredOutput.structuredOutput.departure_city_code = "NA"
+                          actions:
+                            - kind: GotoAction
+                              id: h8G4Fz
+                              actionId: EkHlLf
+
+                    - kind: SetVariable
+                      id: nYT9Qi
+                      variable: Global.User_Origin_Request
+                      value: =Topic.Var2.structuredOutput.structuredOutput.departure_city
+
+                    - kind: SetVariable
+                      id: aUnKqc
+                      variable: Global.User_Origin_IATA_Request
+                      value: =Topic.Var2.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: ConditionGroup
+              id: 8fLo4m
+              conditions:
+                - id: r25HnW
+                  condition: =IsBlank(Global.User_Destination_IATA_Request) || IsBlank(Global.User_Destination_Request)
+                  actions:
+                    - kind: Question
+                      id: RA3qf1
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var3
+                      prompt: It looks like you did not mention the Destination. Please provide one.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: BzD0nf
+                      input:
+                        binding:
+                          UserInput: =Topic.Var3
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.Var5
+
+                      aIModelId: 4adafea9-929d-4568-b2e4-ac8446070aaf
+
+                    - kind: ConditionGroup
+                      id: 5BVOmP
+                      conditions:
+                        - id: x61CzJ
+                          condition: =Topic.Var5.structuredOutput.structuredOutput.destination_city_code = "NA"
+                          actions:
+                            - kind: GotoAction
+                              id: z5ibXA
+                              actionId: RA3qf1
+
+                    - kind: SetVariable
+                      id: HumpOl
+                      variable: Global.User_Destination_Request
+                      value: =Topic.Var5.structuredOutput.structuredOutput.destination_city
+
+                    - kind: SetVariable
+                      id: 0QCl6h
+                      variable: Global.User_Destination_IATA_Request
+                      value: =Topic.Var5.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: ConditionGroup
+              id: BPR7DD
+              conditions:
+                - id: ihSi4c
+                  condition: =IsBlank(Global.User_Date_request)
+                  actions:
+                    - kind: Question
+                      id: im1M5E
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var6
+                      prompt: It looks like you did not mention the Date. Please provide one.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: invokeAIBuilderModelAction_XYseeL
+                      input:
+                        binding:
+                          TodaysDate: =Global.TodayDateTime
+                          UserInput: =Topic.Var6
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.AI_Date_Response
+
+                      aIModelId: 5c317f0f-1fc0-4bd6-a56e-6e4f5a36def2
+
+                    - kind: ConditionGroup
+                      id: 53a723
+                      conditions:
+                        - id: sLWmer
+                          condition: =Topic.AI_Date_Response.structuredOutput.structuredOutput.departure_date = "NA"
+                          actions:
+                            - kind: GotoAction
+                              id: zpvd5T
+                              actionId: im1M5E
+
+                        - id: conditionItem_poVw91
+                          condition: =DateValue(Topic.AI_Date_Response.structuredOutput.structuredOutput.departure_date) <= Today()
+                          actions:
+                            - kind: Question
+                              id: 8UzU02
+                              interruptionPolicy:
+                                allowInterruption: true
+
+                              variable: Topic.Var6
+                              prompt: We can not query for a older date. Try with a current or future date.
+                              entity:
+                                kind: StringPrebuiltEntity
+                                sensitivityLevel: None
+
+                            - kind: GotoAction
+                              id: E9X9BM
+                              actionId: invokeAIBuilderModelAction_XYseeL
+
+                    - kind: SetVariable
+                      id: QjLVwK
+                      variable: Global.User_Date_request
+                      value: =Topic.AI_Date_Response.structuredOutput.structuredOutput.departure_date
+
+    - kind: SetVariable
+      id: setVariable_I33fp1
+      variable: Topic.GetFlightsConfirmation
+      value: true
+
+    - kind: ConditionGroup
+      id: conditionGroup_KwJDS7
+      conditions:
+        - id: conditionItem_033zpi
+          condition: =Topic.GetFlightsConfirmation = true
+          actions:
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_Ox2lyF
+              latencyMessageSettings:
+                allowLatencyMessage: true
+                latencyMessage: Please wait while I get the information
+
+              input:
+                binding:
+                  text: =Global.username
+                  text_1: =Global.SessionID
+                  text_2: =Global.User_Origin_IATA_Request
+                  text_3: =Global.User_Destination_IATA_Request
+                  text_4: =Global.User_Date_request
+                  text_8: =Global.TokenNumber
+
+              output:
+                binding:
+                  flightlist: Topic.FlightList
+
+              flowId: fb69323f-1740-cf79-02d5-1b804c53a4d2
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_0kIiLZ
+              latencyMessageSettings:
+                allowLatencyMessage: true
+                latencyMessage: Filtering through
+
+              input:
+                binding:
+                  API_Input: =Topic.FlightList
+
+              output:
+                binding:
+                  predictionOutput: Topic.FlightListApiResponse
+
+              aIModelId: fbcc4774-1376-4a63-a09a-f7d6e33ac47e
+
+            - kind: ConditionGroup
+              id: conditionGroup_ODDJ90
+              conditions:
+                - id: conditionItem_9QF09y
+                  condition: =Topic.FlightListApiResponse.structuredOutput.structuredOutput.Result_list = "1"
+
+                - id: conditionItem_mc0T5V
+                  condition: =Topic.FlightListApiResponse.structuredOutput.structuredOutput.Result_list = "0"
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_auimRH
+                      activity: "{Topic.FlightListApiResponse.structuredOutput.structuredOutput.Response}"
+
+                    - kind: Question
+                      id: question_eyJAzF
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      repeatCount: 0
+                      variable: init:Topic.Var14
+                      prompt: Do you want to try again with a different query?
+                      defaultValue: =Blank()
+                      entity: BooleanPrebuiltEntity
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_bibllc
+                      conditions:
+                        - id: conditionItem_zzm8iC
+                          condition: =Topic.Var14 = true
+                          actions:
+                            - kind: SetVariable
+                              id: d9vgBU
+                              variable: Global.UserRequestTimeOfDay
+                              value: NA
+
+                            - kind: SetVariable
+                              id: eTTA07
+                              variable: Global.User_Date_request
+                              value: NA
+
+                            - kind: SetVariable
+                              id: UiabMa
+                              variable: Global.User_Destination_Request
+                              value: NA
+
+                            - kind: SetVariable
+                              id: HOv8Ah
+                              variable: Global.User_Destination_IATA_Request
+                              value: NA
+
+                            - kind: SetVariable
+                              id: 4ycnq9
+                              variable: Global.User_Origin_IATA_Request
+                              value: NA
+
+                            - kind: SetVariable
+                              id: cZvsLF
+                              variable: Global.User_Origin_Request
+                              value: NA
+
+                            - kind: BeginDialog
+                              id: XWJgld
+                              input:
+                                binding:
+                                  SkipNeedRefresh: true
+
+                              dialog: crc51_smartbot.topic.RefreshToken
+
+                            - kind: GotoAction
+                              id: ENL4hN
+                              actionId: setVariable_BLJduL
+
+                        - id: conditionItem_UHerxU
+                          condition: =Topic.Var14 = false
+                          actions:
+                            - kind: BeginDialog
+                              id: ZLE4Tv
+                              dialog: crc51_smartbot.topic.EndofConversation
+
+                        - id: conditionItem_lydf2Z
+                          condition: =IsBlank(Topic.Var14)
+                          actions:
+                            - kind: BeginDialog
+                              id: zfaqF7
+                              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_5c9yLV
+              input:
+                binding:
+                  text: =Topic.FlightList
+                  text_9: =Global.UserRequestTimeOfDay
+
+              output:
+                binding:
+                  flightcard: Topic.FlightCard
+
+              flowId: fa285dbf-85af-4b0b-3ea2-0de5303327fa
+
+            - kind: SendActivity
+              id: sendActivity_GqcfYv
+              activity: "{Topic.FlightCard}"
+
+            - kind: SetVariable
+              id: setVariable_jrhBUo
+              variable: Topic.Adaptive_Card_Display
+              value: false
+
+            - kind: ConditionGroup
+              id: conditionGroup_9HvAvu
+              conditions:
+                - id: conditionItem_zUHpko
+                  condition: =Topic.Adaptive_Card_Display = true
+
+              elseActions:
+                - kind: GotoAction
+                  id: Pbl4P4
+                  actionId: setVariable_ngS6Dk
+
+            - kind: SetVariable
+              id: setVariable_ygZ4R6
+              variable: Topic.Var8
+              value: =Table(ParseJSON(Mid(Topic.FlightList, Find("RESULT_START:", Topic.FlightList) + 13, Find(":RESULT_END", Topic.FlightList) - Find("RESULT_START:", Topic.FlightList) - 13)).Table)
+
+            - kind: Foreach
+              id: foreach_gibZHn
+              items: =Topic.Var8
+              value: init:Topic.LoopValue1
+              index: init:Topic.LoopIndex1
+              actions:
+                - kind: SetVariable
+                  id: setVariable_Jzek00
+                  variable: Topic.Loop_Arr_Time
+                  value: =TimeValue(Text(Topic.LoopValue1.ArrTime))
+
+                - kind: SetVariable
+                  id: setVariable_AajkK3
+                  variable: Topic.Loop_Flt_Number
+                  value: =Text(Topic.LoopValue1.FltNumber)
+
+                - kind: SetVariable
+                  id: setVariable_0Yn6bm
+                  variable: Topic.LoopValue1DeptTime
+                  value: =TimeValue(Text(Topic.LoopValue1.DeptTime))
+
+                - kind: SetVariable
+                  id: setVariable_Uu4DFX
+                  variable: Topic.LoopValue1Date
+                  value: |-
+                    = Day(DateTimeValue(Topic.LoopValue1.FltDate)) & 
+                    Switch(
+                        Day(DateTimeValue(Topic.LoopValue1.FltDate)),
+                        1, "st",
+                        2, "nd", 
+                        3, "rd",
+                        21, "st",
+                        22, "nd",
+                        23, "rd",
+                        31, "st",
+                        "th"
+                    ) & " " &
+                    Text(DateTimeValue(Topic.LoopValue1.FltDate), "mmmm") 
+
+                - kind: SetVariable
+                  id: setVariable_y2jBCu
+                  variable: Topic.LoopValue1Origin
+                  value: =Text(Topic.LoopValue1.FltOrigin)
+
+                - kind: SetVariable
+                  id: setVariable_Cew43T
+                  variable: Topic.LoopValue1Dest
+                  value: =Text(Topic.LoopValue1.FltDestination)
+
+                - kind: ConditionGroup
+                  id: conditionGroup_lqXRY6
+                  conditions:
+                    - id: conditionItem_RHUEpK
+                      condition: =Global.UserRequestTimeOfDay = "NA" || IsBlank(Global.UserRequestTimeOfDay) || Global.UserRequestTimeOfDay = " "
+                      actions:
+                        - kind: SendActivity
+                          id: fdnumZ
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.Loop_Flt_Number & " • " & Topic.LoopValue1Date,
+                                        size: "Small",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        horizontalAlignment: "Center",
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "Small",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            spacing: "None",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.LoopValue1Origin,
+                                                size: "Small",
+                                                weight: "Bolder",
+                                                spacing: "None"
+                                              },
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.LoopValue1DeptTime,
+                                                size: "Small",
+                                                spacing: "None",
+                                                isSubtle: true
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "auto",
+                                            verticalContentAlignment: "Center",
+                                            spacing: "None",
+                                            items: [
+                                              {
+                                                type: "Image",
+                                                url: "https://adaptivecards.io/content/airplane.png",
+                                                height: "12px",
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            spacing: "None",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.LoopValue1Dest,
+                                                size: "Small",
+                                                weight: "Bolder",
+                                                spacing: "None",
+                                                horizontalAlignment: "Right"
+                                              },
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Arr_Time,
+                                                size: "Small",
+                                                spacing: "None",
+                                                horizontalAlignment: "Right",
+                                                isSubtle: true
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+
+                        - kind: SetVariable
+                          id: setVariable_y2MgJF
+                          variable: Global.UserRequestTimeOfDay
+                          value: =" "
+
+                    - id: conditionItem_u82SxP
+                      condition: =Global.UserRequestTimeOfDay = "Midnight"
+                      actions:
+                        - kind: ConditionGroup
+                          id: conditionGroup_bwt1WB
+                          conditions:
+                            - id: conditionItem_Imnt40
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("00:01:00") && Topic.LoopValue1DeptTime <= TimeValue("04:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: qBckZ7
+                                  activity:
+                                    text:
+                                      - 
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+                    - id: conditionItem_79weBr
+                      condition: =Global.UserRequestTimeOfDay = "Early Morning"
+                      actions:
+                        - kind: ConditionGroup
+                          id: k0p5oc
+                          conditions:
+                            - id: IgYOrc
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("04:01:00") && Topic.LoopValue1DeptTime <= TimeValue("08:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: xe2d0R
+                                  activity:
+                                    text:
+                                      - 
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+                    - id: conditionItem_n4LpBK
+                      condition: =Global.UserRequestTimeOfDay = "Morning"
+                      actions:
+                        - kind: ConditionGroup
+                          id: 1hAVUZ
+                          conditions:
+                            - id: DshSPu
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("08:01:00") && Topic.LoopValue1DeptTime <= TimeValue("12:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: LkmnYG
+                                  activity:
+                                    text:
+                                      - 
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+                    - id: conditionItem_Qgj7po
+                      condition: =Global.UserRequestTimeOfDay = "Afternoon"
+                      actions:
+                        - kind: ConditionGroup
+                          id: NQ4A72
+                          conditions:
+                            - id: plCzyK
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("12:01:00") && Topic.LoopValue1DeptTime <= TimeValue("16:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: Eak9NG
+                                  activity:
+                                    text:
+                                      - 
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+                    - id: conditionItem_EWXG6U
+                      condition: =Global.UserRequestTimeOfDay = "Evening"
+                      actions:
+                        - kind: ConditionGroup
+                          id: vR6OOO
+                          conditions:
+                            - id: jpdLwe
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("16:01:00") && Topic.LoopValue1DeptTime <= TimeValue("20:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: POdolH
+                                  activity:
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+                    - id: conditionItem_SGWUcc
+                      condition: =Global.UserRequestTimeOfDay = "Night"
+                      actions:
+                        - kind: ConditionGroup
+                          id: gXgNa7
+                          conditions:
+                            - id: 9RgpLr
+                              condition: =Topic.LoopValue1DeptTime >= TimeValue("20:01:00") && Topic.LoopValue1DeptTime <= TimeValue("24:00:00")
+                              actions:
+                                - kind: SendActivity
+                                  id: c23mym
+                                  activity:
+                                    text:
+                                      - 
+                                    attachments:
+                                      - kind: AdaptiveCardTemplate
+                                        cardContent: |-
+                                          ={
+                                            type: "AdaptiveCard",
+                                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                            version: "1.5",
+                                            body: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.Loop_Flt_Number,
+                                                size: "Medium",
+                                                weight: "Bolder",
+                                                color: "Accent",
+                                                horizontalAlignment: "Center"
+                                              },
+                                              {
+                                                type: "FactSet",
+                                                spacing: "Small",
+                                                facts: [
+                                                  {
+                                                    title: "Date:",
+                                                    value: Topic.LoopValue1Date
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                type: "ColumnSet",
+                                                spacing: "Small",
+                                                columns: [
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Origin,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1DeptTime,
+                                                        size: "Small",
+                                                        spacing: "None"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "Image",
+                                                        url: "https://adaptivecards.io/content/airplane.png",
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Center"
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    type: "Column",
+                                                    width: "stretch",
+                                                    items: [
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.LoopValue1Dest,
+                                                        size: "Large",
+                                                        weight: "Bolder",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      },
+                                                      {
+                                                        type: "TextBlock",
+                                                        text: Topic.Loop_Arr_Time,
+                                                        size: "Small",
+                                                        spacing: "None",
+                                                        horizontalAlignment: "Right"
+                                                      }
+                                                    ]
+                                                  }
+                                                ],
+                                                height: "stretch"
+                                              }
+                                            ]
+                                          }
+
+        - id: conditionItem_QIsd4M
+          condition: =Topic.GetFlightsConfirmation = false
+          actions:
+            - kind: GotoAction
+              id: XIRxPi
+              actionId: TTbOQh
+
+        - id: conditionItem_FPSdUD
+          condition: =IsBlank(Topic.GetFlightsConfirmation)
+          actions:
+            - kind: BeginDialog
+              id: BK79aI
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: SetVariable
+      id: setVariable_ngS6Dk
+      variable: Topic.Var10
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Get Quotes")))
+
+    - kind: ConditionGroup
+      id: conditionGroup_StJoG3
+      conditions:
+        - id: conditionItem_QD2Ga6
+          condition: =Global.GetQuotes_valid = true
+
+      elseActions:
+        - kind: GotoAction
+          id: Tq4gpx
+          actionId: setVariable_lg4vgH
+
+    - kind: Question
+      id: question_zwbntd
+      interruptionPolicy:
+        allowInterruption: true
+
+      repeatCount: 0
+      variable: init:Topic.Var9
+      prompt: So would you like to Get Quotes for any of these
+      defaultValue: =Blank()
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Yes
+              displayName: Yes
+
+            - id: No
+              displayName: No
+
+    - kind: ConditionGroup
+      id: conditionGroup_naB7iW
+      conditions:
+        - id: conditionItem_QcbcbV
+          condition: =Topic.Var9 = 'crc51_smartbot.topic.Get_Flights_API_Workflow.main.question_zwbntd'.Yes
+          actions:
+            - kind: BeginDialog
+              id: i6w5ZR
+              input:
+                binding:
+                  Source_Quotes_Flow: Get_Flights_Workflow
+
+              dialog: crc51_smartbot.topic.Quotes_API_Workdlow
+
+        - id: conditionItem_1gmorN
+          condition: =Topic.Var9 = 'crc51_smartbot.topic.Get_Flights_API_Workflow.main.question_zwbntd'.No
+
+        - id: conditionItem_lxJ5aA
+          condition: =IsBlank(Topic.Var9)
+          actions:
+            - kind: BeginDialog
+              id: 6aOrZx
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: SetVariable
+      id: setVariable_lg4vgH
+      variable: Topic.Var11
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Quick Booking")))
+
+    - kind: ConditionGroup
+      id: conditionGroup_HTXNRu
+      conditions:
+        - id: conditionItem_gchGsx
+          condition: =Global.QuickBooking_valid = true
+
+      elseActions:
+        - kind: GotoAction
+          id: BUdWPf
+          actionId: b7y451
+
+    - kind: Question
+      id: kBEO1o
+      interruptionPolicy:
+        allowInterruption: true
+
+      repeatCount: 0
+      variable: Topic.Var15
+      prompt: So would you like to make a booking on any of these
+      defaultValue: =Blank()
+      entity:
+        kind: EmbeddedEntity
+        sensitivityLevel: None
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Yes
+              displayName: Yes
+
+            - id: No
+              displayName: No
+
+    - kind: ConditionGroup
+      id: aKe8LJ
+      conditions:
+        - id: iQ42fE
+          condition: =Topic.Var15 = 'crc51_smartbot.topic.Get_Flights_API_Workflow.main.kBEO1o'.Yes
+          actions:
+            - kind: BeginDialog
+              id: D0RSid
+              input:
+                binding:
+                  SourceQuickBookingWorkflow: Get_Flights_Workflow
+
+              dialog: crc51_smartbot.topic.Quick_Bookings_API
+
+        - id: OjA7lm
+          condition: =Topic.Var15 = 'crc51_smartbot.topic.Get_Flights_API_Workflow.main.kBEO1o'.No
+
+        - id: TNhqlr
+          condition: =IsBlank(Topic.Var15)
+          actions:
+            - kind: BeginDialog
+              id: gY72cB
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: BeginDialog
+      id: b7y451
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType:
+  properties:
+    GetFlightsConfirmation:
+      displayName: GetFlightsConfirmation
+      type: Boolean
+
+    Source_GetFlightsWorkflow:
+      displayName: Source_GetFlightsWorkflow
+      description: Source for Get Flight Workflow
+      type: String
+
+outputType: {}

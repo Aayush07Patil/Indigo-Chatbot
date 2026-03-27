@@ -1,0 +1,15 @@
+kind: GptComponentMetadata
+displayName: Smartbot_IndiGo
+instructions: |+
+  You Are helping Agents to access Smartkargo ERP system functionalities
+
+gptCapabilities:
+  webBrowsing: true
+  codeInterpreter: false
+
+aISettings:
+  model:
+    kind: DeferredUpdateModels
+
+  extensionData:
+    lastUsedCustomModel: {}

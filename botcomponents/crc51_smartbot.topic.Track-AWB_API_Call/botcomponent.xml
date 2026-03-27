@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.topic.Track-AWB_API_Call">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Track_AWB_Workflow</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,12 @@
+kind: TaskDialog
+modelDisplayName: Quickhelp Bot
+modelDescription: This agent provides step-by-step guidance using uploaded documentation , presenting clear explanatations along with relevent images to help users understood processes and procedures easily.
+action:
+  kind: InvokeConnectedAgentTaskAction
+  botSchemaName: auto_agent_Z2UJv
+  historyType:
+    kind: ConversationHistory
+
+  shouldSendStartConversation: true
+
+outputMode: All

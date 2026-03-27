@@ -1,0 +1,49 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Source_Quick_Help_Bot
+    description: Source from Where the Quick Help Bot is Called.
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_MpvmwH
+      conditions:
+        - id: conditionItem_dxbtMY
+          condition: =Topic.Source_Quick_Help_Bot = "Request_Detection_Workflow"
+          actions:
+            - kind: Question
+              id: question_y7DH81
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Global.Help_Question
+              prompt: Ask me what you need
+              entity:
+                kind: StringPrebuiltEntity
+                sensitivityLevel: None
+
+    - kind: SendActivity
+      id: sendActivity_xyrXn3
+      activity: So you are asking for {Global.Help_Question}
+
+    - kind: BeginDialog
+      id: EZ9nx3
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType:
+  properties:
+    FinalMessage:
+      displayName: FinalMessage
+      type: String
+
+    Source_Quick_Help_Bot:
+      displayName: Source_Quick_Help_Bot
+      description: Source from Where the Quick Help Bot is Called.
+      type: String
+
+outputType: {}

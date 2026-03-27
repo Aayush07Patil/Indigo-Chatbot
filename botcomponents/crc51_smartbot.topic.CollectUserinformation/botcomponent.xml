@@ -1,0 +1,11 @@
+<botcomponent schemaname="crc51_smartbot.topic.CollectUserinformation">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <language>1033</language>
+  <name>CollectUserinformation</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</botcomponent>

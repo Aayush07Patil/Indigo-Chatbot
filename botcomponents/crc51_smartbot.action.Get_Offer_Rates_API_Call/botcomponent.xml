@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.action.Get_Offer_Rates_API_Call">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Get_Offer_Rates_API_Call</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

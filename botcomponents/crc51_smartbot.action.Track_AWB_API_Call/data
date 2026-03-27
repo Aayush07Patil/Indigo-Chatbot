@@ -1,0 +1,13 @@
+kind: TaskDialog
+outputs:
+  - propertyName: lastactivity
+
+  - propertyName: trackingdetails
+
+  - propertyName: fullapioutput
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: e512b00b-3884-f011-b4cb-7c1e520f13bf
+
+outputMode: All

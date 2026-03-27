@@ -1,0 +1,45 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Hi SmartBot
+      - How can you help
+      - Good night
+      - Help
+      - I need help on my shipment
+      - Good Evening
+      - Good afternoon
+      - Good morning
+      - Hello
+      - Hey
+      - Hi
+
+  actions:
+    - kind: ConditionGroup
+      id: IQHx1M
+      conditions:
+        - id: fanWi0
+          condition: =Global.is_session_log <= 0
+          actions:
+            - kind: InvokeFlowAction
+              id: 1gTuZj
+              input:
+                binding:
+                  text: =System.Conversation.Id
+
+              output:
+                binding:
+                  is_session_log: Global.is_session_log
+
+              flowId: 2586765a-642a-ee11-bdf4-002248d5d9d5
+
+    - kind: BeginDialog
+      id: HjqYjW
+      dialog: crc51_smartbot.topic.Untitled
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_01At22

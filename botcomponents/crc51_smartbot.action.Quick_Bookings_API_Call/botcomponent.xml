@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.action.Quick_Bookings_API_Call">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Quick_Bookings_API_Call</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

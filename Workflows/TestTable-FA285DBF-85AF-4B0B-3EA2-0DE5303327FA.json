@@ -1,0 +1,236 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text_9": {
+                  "description": "Please enter your input",
+                  "title": "TimeOfDay",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "Text",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text_9",
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b8f61c18-7224-4f8a-9c5f-72fbce5df764"
+          }
+        }
+      },
+      "actions": {
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "flightcard": {
+                  "title": "FlightCard",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "flightcard": "@{outputs('Compose_-_Final_Adaptive_Card')}"
+            }
+          },
+          "runAfter": {
+            "Compose_-_Final_Adaptive_Card": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "81c94f73-dd52-465c-ad3b-a4686da63cc3"
+          }
+        },
+        "Parse_JSON": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('Compose_-_Extract_Json_String')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Table": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ScheduleID": {
+                        "type": "integer"
+                      },
+                      "FltNumber": {
+                        "type": "string"
+                      },
+                      "FltOrigin": {
+                        "type": "string"
+                      },
+                      "FltDestination": {
+                        "type": "string"
+                      },
+                      "FltDate": {
+                        "type": "string"
+                      },
+                      "ArrTime": {
+                        "type": "string"
+                      },
+                      "DeptTime": {
+                        "type": "string"
+                      },
+                      "LegSequence": {
+                        "type": "integer"
+                      },
+                      "DepDateTime": {
+                        "type": "string"
+                      },
+                      "ArrDateTime": {
+                        "type": "string"
+                      },
+                      "STATUS": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Compose_-_Extract_Json_String": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_CardHeader": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "CardHeader",
+                "type": "string",
+                "value": "<div style='font-family: Arial, sans-serif; padding: 10px;'>\n<h3 style='color: #0078d4; margin: 0 0 5px 0;'>Available Flights: @{body('Parse_JSON')['Table'][0]['FltOrigin']} → @{body('Parse_JSON')['Table'][0]['FltDestination']}</h3>\n<p style='color: #666; font-size: 12px; margin: 0 0 10px 0;'>@{formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd')}@{if(or(equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '01'), equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '21'), equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '31')), 'st', if(or(equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '02'), equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '22')), 'nd', if(or(equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '03'), equals(formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'dd'), '23')), 'rd', 'th')))} @{formatDateTime(body('Parse_JSON')['Table'][0]['FltDate'], 'MMMM yyyy')}</p>\n<table style='width:100%; border-collapse: collapse; border: 2px solid #333;'>\n<thead>\n<tr style='background-color: #0078d4; color: white;'>\n<th style='padding: 15px; text-align: left; border: 2px solid #333;'>Flight</th>\n<th style='padding: 15px; text-align: left; border: 2px solid #333;'>Departure</th>\n<th style='padding: 15px; text-align: left; border: 2px solid #333;'>Arrival</th>\n</tr>\n</thead>\n<tbody>"
+              }
+            ]
+          },
+          "runAfter": {
+            "Filter_array": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Initialize_variable_-_TableRows": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "TableRows",
+                "type": "string"
+              }
+            ]
+          },
+          "runAfter": {
+            "Initialize_variable_-_CardHeader": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Apply_to_each": {
+          "type": "Foreach",
+          "foreach": "@body('Filter_array')",
+          "actions": {
+            "Append_to_string_variable": {
+              "type": "AppendToStringVariable",
+              "inputs": {
+                "name": "TableRows",
+                "value": "<tr>\n<td style=\"font-weight: bold; color: #0078d4;\">@{items('Apply_to_each')?['FltNumber']}</td>\n<td>@{if(greaterOrEquals(int(substring(items('Apply_to_each')?['DeptTime'], 0, 2)), 13), concat(string(sub(int(substring(items('Apply_to_each')?['DeptTime'], 0, 2)), 12)), ':', substring(items('Apply_to_each')?['DeptTime'], 3, 2), ' PM'), if(equals(substring(items('Apply_to_each')?['DeptTime'], 0, 2), '00'), concat('12:', substring(items('Apply_to_each')?['DeptTime'], 3, 2), ' AM'), concat(substring(items('Apply_to_each')?['DeptTime'], 0, 2), ':', substring(items('Apply_to_each')?['DeptTime'], 3, 2), ' AM')))}</td>\n<td>@{if(greaterOrEquals(int(substring(items('Apply_to_each')?['ArrTime'], 0, 2)), 13), concat(string(sub(int(substring(items('Apply_to_each')?['ArrTime'], 0, 2)), 12)), ':', substring(items('Apply_to_each')?['ArrTime'], 3, 2), ' PM'), if(equals(substring(items('Apply_to_each')?['ArrTime'], 0, 2), '00'), concat('12:', substring(items('Apply_to_each')?['ArrTime'], 3, 2), ' AM'), concat(substring(items('Apply_to_each')?['ArrTime'], 0, 2), ':', substring(items('Apply_to_each')?['ArrTime'], 3, 2), ' AM')))}</td>\n</tr>"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_variable_-_TableRows": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_-_Final_Adaptive_Card": {
+          "type": "Compose",
+          "inputs": "@{variables('CardHeader')}@{variables('TableRows')}</tbody></table></div>",
+          "runAfter": {
+            "Apply_to_each": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_-_Extract_Json_String": {
+          "type": "Compose",
+          "inputs": "@substring(triggerBody()?['Text'], add(indexOf(triggerBody()?['Text'], 'RESULT_START:'), 13), sub(indexOf(triggerBody()?['Text'], ':RESULT_END'), add(indexOf(triggerBody()?['Text'], 'RESULT_START:'), 13)))",
+          "runAfter": {}
+        },
+        "Filter_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@outputs('Extract_Table')",
+            "where": "@if(\r\n  or(\r\n    equals(triggerBody()?['text_9'], 'All'),\r\n    empty(triggerBody()?['text_9']),\r\n    equals(triggerBody()?['text_9'], null)\r\n  ),\r\n  true,\r\n  if(\r\n    equals(toLower(trim(triggerBody()?['text_9'])), 'midnight'),\r\n    or(\r\n      equals(int(replace(item()?['DeptTime'], ':', '')), 0),\r\n      and(\r\n        greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 1),\r\n        lessOrEquals(int(replace(item()?['DeptTime'], ':', '')), 400)\r\n      )\r\n    ),\r\n    if(\r\n      equals(toLower(trim(triggerBody()?['text_9'])), 'early morning'),\r\n      and(\r\n        greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 401),\r\n        lessOrEquals(int(replace(item()?['DeptTime'], ':', '')), 800)\r\n      ),\r\n      if(\r\n        equals(toLower(trim(triggerBody()?['text_9'])), 'morning'),\r\n        and(\r\n          greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 801),\r\n          lessOrEquals(int(replace(item()?['DeptTime'], ':', '')), 1200)\r\n        ),\r\n        if(\r\n          equals(toLower(trim(triggerBody()?['text_9'])), 'afternoon'),\r\n          and(\r\n            greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 1201),\r\n            lessOrEquals(int(replace(item()?['DeptTime'], ':', '')), 1600)\r\n          ),\r\n          if(\r\n            equals(toLower(trim(triggerBody()?['text_9'])), 'evening'),\r\n            and(\r\n              greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 1601),\r\n              lessOrEquals(int(replace(item()?['DeptTime'], ':', '')), 2000)\r\n            ),\r\n            if(\r\n              equals(toLower(trim(triggerBody()?['text_9'])), 'night'),\r\n              greaterOrEquals(int(replace(item()?['DeptTime'], ':', '')), 2001),\r\n              true\r\n            )\r\n          )\r\n        )\r\n      )\r\n    )\r\n  )\r\n)"
+          },
+          "runAfter": {
+            "Extract_Table": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Extract_Table": {
+          "type": "Compose",
+          "inputs": "@body('Parse_JSON')['Table']",
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {},
+      "description": "When an agent calls the flow and send back a response."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

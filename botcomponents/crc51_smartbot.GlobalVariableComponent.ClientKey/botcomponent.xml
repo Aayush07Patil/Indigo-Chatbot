@@ -1,0 +1,11 @@
+<botcomponent schemaname="crc51_smartbot.GlobalVariableComponent.ClientKey">
+  <componenttype>12</componenttype>
+  <description>ClientKey</description>
+  <iscustomizable>0</iscustomizable>
+  <name>ClientKey</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

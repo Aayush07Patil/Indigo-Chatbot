@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.GlobalVariableComponent.DeviceId_uQ5">
+  <componenttype>12</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>DeviceId</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

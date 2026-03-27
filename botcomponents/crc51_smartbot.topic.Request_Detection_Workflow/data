@@ -1,0 +1,146 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SetVariable
+      id: setVariable_wuz6zU
+      variable: Global.FlightNumberAsked
+      value: false
+
+    - kind: ConditionGroup
+      id: conditionGroup_5fDy20
+      conditions:
+        - id: conditionItem_RwaRSW
+          condition: =CountRows(ParseJSON(Global.CleanResponse).Table1) = 0
+          actions:
+            - kind: SetVariable
+              id: VNIZj2
+              variable: Global.AgentTools
+              value: |-
+                =[
+                  { tool_id: "Available Flight", DisplayName: "Available Flight" },
+                  { tool_id: "Track AWB", DisplayName: "Track AWB", tool_description: "Track airwaybill" },
+                  { tool_id: "Help", DisplayName: "Help", tool_description: "Help" }
+                ]
+
+            - kind: BeginDialog
+              id: 13GhFX
+              dialog: crc51_smartbot.topic.Tools_Available_For_User
+
+            - kind: GotoAction
+              id: UQrzpV
+              actionId: OSg7sX
+
+      elseActions:
+        - kind: BeginDialog
+          id: 6Pc7z0
+          dialog: crc51_smartbot.topic.Tools_Available_For_User
+
+        - kind: Question
+          id: OSg7sX
+          interruptionPolicy:
+            allowInterruption: true
+
+          repeatCount: 0
+          variable: Topic.Var4
+          prompt:
+            text:
+              - "I'm here to assist you with the following topics, or you may submit your inquiry directly:"
+              - "Please select a topic below or enter your question to proceed:"
+              - "I can provide assistance with the topics listed below. Alternatively, you may enter your specific question:"
+              - "How may I assist you today? Please choose from the available topics or type your question:"
+
+          defaultValue: =Blank()
+          entity:
+            kind: DynamicClosedListEntity
+            sensitivityLevel: None
+            items: =Global.AgentTools
+
+        - kind: SetVariable
+          id: GtwbZX
+          variable: Topic.Var1
+          value: =System.LastMessage.Text
+
+        - kind: SetVariable
+          id: Nu9zwX
+          variable: Topic.Selection_String
+          value: =If(Or(Text(Topic.Var1) = "Available Flight", Text(Topic.Var1) = "Get Quotes", Text(Topic.Var1) = "Quick Booking", Text(Topic.Var1) = "Track AWB", Text(Topic.Var1) = "Help"), Topic.Var4.tool_id, Blank())
+
+    - kind: ConditionGroup
+      id: conditionGroup_LKV7xy
+      conditions:
+        - id: conditionItem_FNiSxJ
+          condition: =Topic.Selection_String = "Available Flight"
+          actions:
+            - kind: BeginDialog
+              id: k0iyfz
+              input:
+                binding:
+                  Source_GetFlightsWorkflow: Request_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Get_Flights_API_Workflow
+
+        - id: conditionItem_mIZG49
+          condition: =Topic.Selection_String = "Get Quotes"
+          actions:
+            - kind: BeginDialog
+              id: aitmkG
+              input:
+                binding:
+                  Source_Quotes_Flow: Request_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Quotes_API_Workdlow
+
+        - id: conditionItem_mOXIw0
+          condition: =Topic.Selection_String = "Quick Booking"
+          actions:
+            - kind: BeginDialog
+              id: NxFPo9
+              input:
+                binding:
+                  SourceQuickBookingWorkflow: Request_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Quick_Bookings_API
+
+        - id: conditionItem_fNCS4L
+          condition: =Topic.Selection_String = "Track AWB"
+          actions:
+            - kind: BeginDialog
+              id: aOUul5
+              input:
+                binding:
+                  SourceTrackAWB: Request_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Track-AWB_API_Call
+              output:
+                binding:
+                  LastActivity: Topic.LastActivity
+                  LastActivityPrompt: Topic.LastActivityPrompt
+                  TrackingDetails: Topic.TrackingDetails
+
+        - id: conditionItem_EFWn4K
+          condition: =IsBlank(Topic.Selection_String)
+          actions:
+            - kind: BeginDialog
+              id: Vo17M2
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+        - id: conditionItem_S6CL9d
+          condition: =Topic.Selection_String = "Help"
+          actions:
+            - kind: BeginDialog
+              id: 8VIqkg
+              input:
+                binding:
+                  Source_Quick_Help_Bot: Request_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Quick-Help-Bot-ConnectionCopy
+
+    - kind: BeginDialog
+      id: kXTSuP
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType: {}
+outputType: {}

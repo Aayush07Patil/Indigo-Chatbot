@@ -1,0 +1,128 @@
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+beginDialog:
+  kind: OnSystemRedirect
+  id: main
+  actions:
+    - kind: Question
+      id: 41d42054-d4cb-4e90-b922-2b16b37fe379
+      conversationOutcome: ResolvedImplied
+      repeatCount: 0
+      alwaysPrompt: true
+      variable: init:Topic.SurveyResponse
+      prompt: Did that answer your question?
+      defaultValue: =Blank()
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: condition-0
+      conditions:
+        - id: condition-0-item-0
+          condition: =Topic.SurveyResponse = true
+          actions:
+            - kind: SendActivity
+              id: sendActivity_VPuejz
+              activity: Great. Can I help with anything else?
+
+            - kind: BeginDialog
+              id: Ca96FX
+              dialog: crc51_smartbot.topic.Tools_Available_For_User
+
+            - kind: BeginDialog
+              id: zegcgA
+              dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: Question
+              id: question_1
+              repeatCount: 0
+              alwaysPrompt: true
+              variable: init:Topic.Continue
+              prompt: Great. Can I help with anything else?
+              defaultValue: =Blank()
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: condition-1
+              conditions:
+                - id: condition-1-item-0
+                  condition: =Topic.Continue = true
+                  actions:
+                    - kind: BeginDialog
+                      id: 0eY1lO
+                      dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+                    - kind: SendActivity
+                      id: sendMessage_4eOE6h
+                      activity: Go ahead. I'm listening.
+
+                - id: conditionItem_kNYzvY
+                  condition: =Topic.Continue = false
+                  actions:
+                    - kind: SendActivity
+                      id: aLgF99
+                      activity: Ok, goodbye.
+
+                    - kind: EndConversation
+                      id: I96Qbl
+
+                - id: conditionItem_XbSGXW
+                  condition: =IsBlank(Topic.Continue)
+                  actions:
+                    - kind: BeginDialog
+                      id: AfiQLe
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+        - id: conditionItem_q3qpp0
+          condition: =Topic.SurveyResponse = false
+          actions:
+            - kind: SendActivity
+              id: sendActivity_6p7uq2
+              activity: Sorry I wasn't able to help better. Would you like to try something else?
+
+            - kind: BeginDialog
+              id: B6ji3A
+              dialog: crc51_smartbot.topic.Tools_Available_For_User
+
+            - kind: BeginDialog
+              id: nbeQx0
+              dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: Question
+              id: NrwAQU
+              repeatCount: 0
+              alwaysPrompt: true
+              variable: Topic.TryAgain
+              prompt: Sorry I wasn't able to help better. Would you like to try again?
+              defaultValue: =Blank()
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_4Lh5TM
+              conditions:
+                - id: conditionItem_qpqJPc
+                  condition: =Topic.TryAgain = true
+                  actions:
+                    - kind: BeginDialog
+                      id: 5T8bYl
+                      dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+                - id: conditionItem_gqljZh
+                  condition: =Topic.TryAgain = false
+                  actions:
+                    - kind: BeginDialog
+                      id: 3vUybh
+                      dialog: crc51_smartbot.topic.Escalate
+
+                - id: conditionItem_1o8aye
+                  condition: =IsBlank(Topic.TryAgain)
+                  actions:
+                    - kind: BeginDialog
+                      id: tgZCq0
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+        - id: conditionItem_8hZUFV
+          condition: =IsBlank(Topic.SurveyResponse)
+          actions:
+            - kind: BeginDialog
+              id: zyQQRP
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow

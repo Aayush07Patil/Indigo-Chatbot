@@ -1,0 +1,5 @@
+kind: Variable
+name: Username
+scope: Conversation
+isExternalInitializationAllowed: true
+initializationTimeoutInMilliseconds: 0

@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.topic.Test_Get_flights">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Test_Get_flights</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

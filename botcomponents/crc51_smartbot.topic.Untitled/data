@@ -1,0 +1,444 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Requirementidentification
+    triggerQueries:
+      - shipment
+      - package
+      - parcel
+      - refund
+      - Will i get my refund
+      - where is my parcel
+      - where is my package
+      - where is my shipment
+      - track parcel
+      - track package
+      - how can you help
+      - What can you do
+      - is my shipment lost
+      - why is my shipment delayed
+      - where is my shipment
+      - track shipment
+      - Need to return shipment
+      - Need help with claims
+      - Track my shipment
+      - Can you help with tracking my shipment
+
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_wdaMoa
+      conditions:
+        - id: conditionItem_8zsKzr
+          condition: =Global.is_session_log <= 0
+          actions:
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_aHAoMP
+              input:
+                binding:
+                  text: =System.Conversation.Id
+
+              output:
+                binding:
+                  is_session_log: Global.is_session_log
+
+              flowId: 2586765a-642a-ee11-bdf4-002248d5d9d5
+
+    - kind: Question
+      id: question_mEy4nf
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Global.user_requirement
+      prompt: "I can help you regarding the status of your shipments. To help me fulfill your request, please choose a category below to proceed:"
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Shipment tracking
+              displayName: Shipment tracking
+
+            - id: Claims
+              displayName: Claims
+
+            - id: Returns
+              displayName: Returns
+
+    - kind: ConditionGroup
+      id: conditionGroup_3Fzk1X
+      conditions:
+        - id: conditionItem_E8881q
+          condition: =Global.user_requirement = 'crc51_smartbot.topic.Untitled.main.question_mEy4nf'.'Shipment tracking'
+          actions:
+            - kind: Question
+              id: question_u42uXi
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Global.tracking_number
+              prompt: Please provide your 11 digit tracking number starting with the prefix XDL. Please make sure there are no hyphens (-), spaces, or commas.
+              entity:
+                kind: RegexEntityReference
+                entityId: crc51_smartbot.entity.Trackingnumber
+
+        - id: conditionItem_nT7XAC
+          condition: =Global.user_requirement = 'crc51_smartbot.topic.Untitled.main.question_mEy4nf'.Claims
+          actions:
+            - kind: Question
+              id: question_2n5pQ2
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Global.tracking_number
+              prompt: Please provide your 11 digit tracking number starting with the prefix XDL. Please make sure there are no hyphens (-), spaces, or commas.
+              entity:
+                kind: RegexEntityReference
+                entityId: crc51_smartbot.entity.Trackingnumber
+
+            - kind: SendActivity
+              id: sendActivity_5n4dzp
+              activity: Let me take a look...
+
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_l1X0wH
+              input:
+                binding:
+                  text: =Global.tracking_number
+
+              output:
+                binding:
+                  awb_number: Topic.awb_number
+                  consignee_email: Topic.consignee_email
+                  consignee_name: Topic.consignee_name
+                  delay_in_days: Topic.delay_in_days
+                  delivery_date: Topic.delivery_date
+                  is_valid: Topic.is_valid
+                  last_event_date: Topic.last_event_date
+                  last_location: Topic.last_location
+                  milestone: Topic.milestone
+                  prefix: Topic.prefix
+                  shipper_name: Topic.shipper_name
+                  status: Topic.status
+                  tracking_description: Topic.tracking_description
+                  wth_date: Topic.wth_date
+
+              flowId: 52e598e5-4714-ee11-9cbe-002248d5d9d5
+
+            - kind: ConditionGroup
+              id: conditionGroup_3Mq55X
+              conditions:
+                - id: conditionItem_6aBY66
+                  condition: =Topic.delay_in_days > 15
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_VQXuja
+                      activity: Apologies for the inconvenience caused. Yes your shipment is delayed by {Topic.delay_in_days} days. Please get in touch with your shipper/ retailer for the claims process, and they will definitely guide you for next steps. In the meanwhile, I will ensure that my team tries their best to locate the shipment if possible.
+
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_DqhDlx
+                      input:
+                        binding:
+                          text: =Global.tracking_number
+
+                      output: {}
+                      flowId: a10a9b1c-191c-ee11-9cbd-002248d5d9d5
+
+                - id: conditionItem_0LzMzz
+                  condition: =Topic.delay_in_days < 15 && Topic.delay_in_days > 0
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_bi0xyI
+                      activity: "Aplogies for the inconvenience. As of now your shipment looks  delayed by {Topic.delay_in_days} days. I will continue to track your shipment, to ensure we find it and get back to you as soon as possible. "
+
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_SUuvPz
+                      input:
+                        binding:
+                          text: =Global.tracking_number
+
+                      output: {}
+                      flowId: a10a9b1c-191c-ee11-9cbd-002248d5d9d5
+
+            - kind: BeginDialog
+              id: uoMDSJ
+              input: {}
+              dialog: crc51_smartbot.topic.CollectUserinformation
+              output:
+                binding:
+                  acceptance: Topic.acceptance
+
+            - kind: BeginDialog
+              id: e58J2N
+              dialog: crc51_smartbot.topic.Goodbye
+
+        - id: conditionItem_a2YTaU
+          condition: =Global.user_requirement = 'crc51_smartbot.topic.Untitled.main.question_mEy4nf'.Returns
+          actions:
+            - kind: SendActivity
+              id: sendActivity_Hx7s18
+              activity: As a transportation company, we currently do not process any returns. Its best that you contact your current shipper / retailer in case you need to do any returns. They will guide you with the next steps. Appreciate you connecting with me today.
+
+            - kind: BeginDialog
+              id: npFnQQ
+              dialog: crc51_smartbot.topic.Goodbye
+
+      elseActions:
+        - kind: SendActivity
+          id: sendActivity_r2Z5e4
+          activity: Let me see...
+
+        - kind: BeginDialog
+          id: ww3WQK
+          input: {}
+          dialog: crc51_smartbot.topic.CollectUserinformation
+          output:
+            binding:
+              acceptance: Topic.acceptance
+
+    - kind: SendActivity
+      id: sendActivity_IxGfSg
+      activity: _Checking the status of your shipment..._...
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_KF28LL
+      input:
+        binding:
+          text: =Global.tracking_number
+
+      output:
+        binding:
+          awb_number: Topic.awb_number
+          consignee_email: Topic.consignee_email
+          consignee_name: Topic.consignee_name
+          delay_in_days: Topic.delay_in_days
+          delivery_date: Topic.delivery_date
+          is_valid: Topic.is_valid
+          last_event_date: Topic.last_event_date
+          last_location: Topic.last_location
+          milestone: Topic.milestone
+          prefix: Topic.prefix
+          shipper_name: Topic.shipper_name
+          status: Topic.status
+          tracking_description: Topic.tracking_description
+          wth_date: Topic.wth_date
+
+      flowId: 52e598e5-4714-ee11-9cbe-002248d5d9d5
+
+    - kind: ConditionGroup
+      id: conditionGroup_4Z2lRw
+      conditions:
+        - id: conditionItem_kc1LqJ
+          condition: =Topic.is_valid > 0
+
+      elseActions:
+        - kind: SendActivity
+          id: sendActivity_Flx04o
+          activity: Looks like you might have entered an invalid tracking number...lets start over
+
+        - kind: ClearAllVariables
+          id: 32Cj7I
+
+        - kind: SetVariable
+          id: setVariable_rlDid8
+          variable: Global.is_session_log
+          value: 1
+
+        - kind: BeginDialog
+          id: Ki6kCs
+          dialog: crc51_smartbot.topic.Untitled
+
+    - kind: ConditionGroup
+      id: conditionGroup_3HP23y
+      conditions:
+        - id: conditionItem_RJ6Fwb
+          condition: =Topic.milestone = "BKD"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_oiP2tu
+              activity: I have checked and confirmed your shipment is still in processing stage and it is still not handed over to us. I would recommend you to please get in touch with {Topic.shipper_name} team for further updates on your shipment. You can always track the status of your shipment using the link https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+        - id: conditionItem_k3KtGo
+          condition: =Topic.milestone = "DEP"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_rePc6d
+              activity: Looks like your shipment is on the move. As per the last updated it has departed from {Topic.last_location} on {Topic.last_event_date}           .  You can always track the latest updates on the progress of your shipment using the link https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+            - kind: ConditionGroup
+              id: conditionGroup_3bKV1h
+              conditions:
+                - id: conditionItem_2KSvEW
+                  condition: =Topic.delay_in_days > 1
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_FdVB8e
+                      activity: Looks like you shipment is delayed by around {Topic.delay_in_days} days. I will let my operations team know and we will ensure to get your package to you asap.
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_bUst16
+                      conditions:
+                        - id: conditionItem_CsM4sC
+                          condition: =!IsBlank(Topic.wth_date)
+                          actions:
+                            - kind: SendActivity
+                              id: sendActivity_rVR60M
+                              activity: |-
+                                The delay might be caused due to a weather / other incident which occured on
+                                {Topic.wth_date}
+                                . Appreciate your patience while I work with my operations team to ensure your shipment gets prioritized asap. There may still be a 24-48 hours delay. Keep checking the status of your shipment on our tracking website https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} .
+
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_6hUkCZ
+                      input:
+                        binding:
+                          number: =Topic.delay_in_days
+                          text: =Global.tracking_number
+
+                      output: {}
+                      flowId: 254f5d71-e81b-ee11-9cbd-002248d5d9d5
+
+        - id: conditionItem_6zHjMS
+          condition: =Topic.milestone = "RCF" || Topic.milestone = "ARR"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_aylPeE
+              activity: As of the latest update, your shipment has arrived at {Topic.last_location} on {Topic.last_event_date}          . It is in transit to your address and you should receive it soon. You can always track the status of your shipment using the link https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+            - kind: ConditionGroup
+              id: conditionGroup_b5W13q
+              conditions:
+                - id: conditionItem_2GPT2b
+                  condition: =Topic.delay_in_days > 1
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_QKjLpe
+                      activity: |-
+                        Looks like your shipment is delayed by around {Topic.delay_in_days}
+                        days. I will let my operations team know and we will ensure to get your package to you asap.
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_XexJa8
+                      conditions:
+                        - id: conditionItem_GQk9NG
+                          condition: =!IsBlank(Topic.wth_date)
+                          actions:
+                            - kind: SendActivity
+                              id: sendActivity_05fPVo
+                              activity: The delay might be caused due to a weather / other incident which occured on {Topic.wth_date}. Appreciate your patience while I work with my operations team to ensure your shipment gets prioritized asap. There may be a 24-48 hours delay due to this weather/incident issue. Keep checking the status of your shipment on our tracking website https://www.kart2door.com/EcomTracking?axb={Global.tracking_number}     .
+
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_ZdqH4I
+                      input:
+                        binding:
+                          number: =Topic.delay_in_days
+                          text: =Global.tracking_number
+
+                      output: {}
+                      flowId: 254f5d71-e81b-ee11-9cbd-002248d5d9d5
+
+        - id: conditionItem_sFqubM
+          condition: =Topic.milestone = "ADL"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_mDxqUw
+              conditions:
+                - id: conditionItem_KxoGhy
+                  condition: =Find("gate", Lower(Topic.tracking_description)) Or Find("access", Lower(Topic.tracking_description)) Or Find("code", Lower(Topic.tracking_description))
+                  actions:
+                    - kind: Question
+                      id: question_IMlQz7
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: init:Topic.GateCodeOpt
+                      prompt: It looks like we attempted to deliver your shipment on {Topic.last_event_date}. Our records indicate that the failed attempt was due to "No Gate Code Access Provided". You can update us with the code access now via a secure link and I will send it to our delivery team. Would you like me to do that?
+                      entity:
+                        kind: EmbeddedEntity
+                        definition:
+                          kind: ClosedListEntity
+                          items:
+                            - id: Yes
+                              displayName: Yes
+
+                            - id: No
+                              displayName: No
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_JA75I6
+                      conditions:
+                        - id: conditionItem_yabvIY
+                          condition: =Topic.GateCodeOpt = 'crc51_smartbot.topic.Untitled.main.question_IMlQz7'.Yes
+                          actions:
+                            - kind: SendActivity
+                              id: sendActivity_7krX4i
+                              activity: Ok, I'm sending you the link for you to update the information. Our next delivery attempt will be in 24hs.
+
+                            - kind: SendActivity
+                              id: sendActivity_oR5lZG
+                              activity: **https://www.kart2door.com/EcomTracking?axb={Global.tracking_number}&source=email**
+
+                        - id: conditionItem_h9o8eH
+                          condition: =Topic.GateCodeOpt = 'crc51_smartbot.topic.Untitled.main.question_IMlQz7'.No
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_1GB9hk
+                  activity: Sorry. It looks like we attemted a delivery on {Topic.last_event_date} and we missed you. We  will retry again, the next business day. Appreciate your patience. You can always track your package at https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+        - id: conditionItem_skdO9e
+          condition: =Topic.milestone = "GDL"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_vYeTVg
+              activity: Great news. The shipment is out for delivery and enroute to your address as of {Topic.last_event_date}. You should receive the shipment in the next 24 hours.
+
+        - id: conditionItem_1xTo4y
+          condition: =Topic.milestone = "DDL"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_3Qf4zK
+              activity: As per our records the shipment has been delivered to your address on {Topic.last_event_date}. In order to access proof of delivery please click on the tracking link https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+        - id: conditionItem_NqyyJb
+          condition: =Topic.milestone = "RCS"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_O2Bbr3
+              activity: |-
+                Your shipment was handed over for
+                shipping  {Topic.last_event_date} by your retailer / shipper. Its on its way to the airport and will be on a flight soon towards your city. At any point feel free to track your shipment using https://www.kart2door.com/EcomTracking?axb={Global.tracking_number} 
+
+        - id: conditionItem_pfZZqZ
+          condition: =Topic.milestone = "WTH" || Topic.milestone = "IDH"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_JzZ7mX
+              activity: Looks like there was an incident/weather event related to your shipment at {Topic.last_location} on {Topic.last_event_date}    . I will work with my operations team to track this down for you.
+
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_crYxqf
+              input:
+                binding:
+                  number: =Topic.delay_in_days
+                  text: =Global.tracking_number
+
+              output: {}
+              flowId: 254f5d71-e81b-ee11-9cbd-002248d5d9d5
+
+    - kind: ClearAllVariables
+      id: TdMZ3Z
+
+    - kind: SetVariable
+      id: setVariable_zHTsyq
+      variable: Global.is_session_log
+      value: 1
+
+    - kind: BeginDialog
+      id: 6VB76P
+      input: {}
+      dialog: crc51_smartbot.topic.CollectUserinformation
+      output:
+        binding:
+          acceptance: Topic.acceptance

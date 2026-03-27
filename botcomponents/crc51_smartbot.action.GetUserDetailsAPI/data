@@ -1,0 +1,9 @@
+kind: TaskDialog
+outputs:
+  - propertyName: output
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 43187c3c-4e83-f011-b4cc-6045bda590e0
+
+outputMode: All

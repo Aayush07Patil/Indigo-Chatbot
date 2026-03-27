@@ -1,0 +1,69 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Source_Test
+    shouldPromptUser: true
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_1UdD5l
+      conditions:
+        - id: conditionItem_VyUVbZ
+          condition: =Topic.Source_Test = "Request_Detection_Workflow"
+          actions:
+            - kind: Question
+              id: fXLwU1
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Topic.User_response_Get_Flights
+              prompt: Okay Let me know the Origin, Destination and Date of when you are looking for a flight
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_wOdgg4
+              input:
+                binding:
+                  Today_27s_20Date: =Global.TodayDateTime
+                  User_20Input: =Topic.User_response_Get_Flights
+
+              output:
+                binding:
+                  predictionOutput: Topic.Var1
+
+              aIModelId: abbce4f2-b032-4370-9c34-32483fa5b9b4
+
+            - kind: SetVariable
+              id: setVariable_sOL7OG
+              variable: Topic.missing_variable_list
+              value: =""
+
+            - kind: Foreach
+              id: foreach_OzPIEo
+              items: =Topic.Var1.structuredOutput.structuredOutput.Missed_variables
+              value: Topic.LoopValue1
+              index: init:Topic.LoopIndex1
+              actions:
+                - kind: SetVariable
+                  id: setVariable_q6Vxij
+                  variable: Topic.missing_variable_list
+                  value: =Topic.missing_variable_list & "" & Topic.LoopValue1.item
+
+            - kind: SendActivity
+              id: sendActivity_Cx1W3N
+              activity: "{Topic.missing_variable_list} are missing please provide them"
+
+        - id: conditionItem_b35wXk
+          condition: =Topic.Source_Test = "Complete_Intent_Detection_Workflow"
+
+inputType:
+  properties:
+    Source_Test:
+      displayName: Source_Test
+      type: String
+
+outputType: {}

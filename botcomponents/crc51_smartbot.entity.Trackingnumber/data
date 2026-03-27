@@ -1,0 +1,2 @@
+kind: RegexEntity
+pattern: ^([Xx][Dd][Ll])\s?\d{8}$

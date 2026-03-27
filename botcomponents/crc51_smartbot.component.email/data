@@ -1,0 +1,4 @@
+kind: Variable
+name: email
+scope: Conversation
+isExternalInitializationAllowed: true

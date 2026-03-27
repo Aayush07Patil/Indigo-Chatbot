@@ -1,0 +1,71 @@
+<botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.Get_Offer_Rates_API_Call" workflowid.workflowid="7b155caa-b8ad-0f18-eec7-dd5aeef40a3f">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.GetFlightsListAPI" workflowid.workflowid="fb69323f-1740-cf79-02d5-1b804c53a4d2">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.GetUserDetailsAPI" workflowid.workflowid="43187c3c-4e83-f011-b4cc-6045bda590e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.Quick_Bookings_API_Call" workflowid.workflowid="d2a21e49-8a8d-f011-b4cc-7ced8d2840d4">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.TokenGenerationAPI" workflowid.workflowid="741f77fa-a246-9d98-244b-c0edfc7ce2d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.action.Track_AWB_API_Call" workflowid.workflowid="e512b00b-3884-f011-b4cb-7c1e520f13bf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.CollectUserinformation" workflowid.workflowid="2586765a-642a-ee11-bdf4-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.CollectUserinformation" workflowid.workflowid="7227936d-5213-ee11-9cbd-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.ConversationStart" workflowid.workflowid="43187c3c-4e83-f011-b4cc-6045bda590e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.ConversationStart" workflowid.workflowid="741f77fa-a246-9d98-244b-c0edfc7ce2d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" workflowid.workflowid="fa285dbf-85af-4b0b-3ea2-0de5303327fa">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" workflowid.workflowid="fb69323f-1740-cf79-02d5-1b804c53a4d2">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Get_Roles_Workflow" workflowid.workflowid="43187c3c-4e83-f011-b4cc-6045bda590e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Greeting" workflowid.workflowid="2586765a-642a-ee11-bdf4-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" workflowid.workflowid="d2a21e49-8a8d-f011-b4cc-7ced8d2840d4">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Quotes_API_Workdlow" workflowid.workflowid="7b155caa-b8ad-0f18-eec7-dd5aeef40a3f">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.RefreshToken" workflowid.workflowid="43187c3c-4e83-f011-b4cc-6045bda590e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.RefreshToken" workflowid.workflowid="741f77fa-a246-9d98-244b-c0edfc7ce2d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Track-AWB_API_Call" workflowid.workflowid="e512b00b-3884-f011-b4cb-7c1e520f13bf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Untitled" workflowid.workflowid="254f5d71-e81b-ee11-9cbd-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Untitled" workflowid.workflowid="2586765a-642a-ee11-bdf4-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Untitled" workflowid.workflowid="52e598e5-4714-ee11-9cbe-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+  <botcomponent_workflow botcomponentid.schemaname="crc51_smartbot.topic.Untitled" workflowid.workflowid="a10a9b1c-191c-ee11-9cbd-002248d5d9d5">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
+</botcomponent_workflowset>

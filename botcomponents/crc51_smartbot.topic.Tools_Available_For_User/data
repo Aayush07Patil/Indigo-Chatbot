@@ -1,0 +1,37 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: BeginDialog
+      id: IWKXsv
+      dialog: crc51_smartbot.topic.RefreshToken
+
+    - kind: SetVariable
+      id: setVariable_xp4U45
+      variable: Global.List_of_tools_available
+      value: =ForAll(Global.AgentTools, tool_id)
+
+    - kind: SetVariable
+      id: setVariable_aVuQni
+      variable: Global.AvailableFlights_valid
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Available Flight")))
+
+    - kind: SetVariable
+      id: setVariable_MyEblc
+      variable: Global.GetQuotes_valid
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Get Quotes")))
+
+    - kind: SetVariable
+      id: setVariable_nhJmYI
+      variable: Global.QuickBooking_valid
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Quick Booking")))
+
+    - kind: SetVariable
+      id: setVariable_5RYYBN
+      variable: Global.TrackAWB_valid
+      value: =Not(IsEmpty(Filter(Global.List_of_tools_available, Value = "Track AWB")))
+
+inputType: {}
+outputType: {}

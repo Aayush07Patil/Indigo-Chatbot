@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.GlobalVariableComponent.AppId_m5P">
+  <componenttype>12</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>AppId</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

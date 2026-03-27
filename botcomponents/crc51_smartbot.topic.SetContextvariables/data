@@ -1,0 +1,23 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SetVariable
+      id: setVariable_cKX09F
+      variable: init:Global.username
+      value: AMAZDELDOM
+
+    - kind: SetVariable
+      id: setVariable_YBee71
+      variable: init:Global.password
+      value: "Qidtech#1"
+
+    - kind: SetVariable
+      id: setVariable_2cWL7G
+      variable: init:Global.Station
+      value: DEL
+
+inputType: {}
+outputType: {}

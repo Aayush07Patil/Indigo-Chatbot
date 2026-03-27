@@ -1,0 +1,123 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "6B77C193-6CAC-4CD9-9850-672ACC096030",
+                  "title": "ClientUID",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "B394FEE3-EBD0-44EC-AA78-29094CD56948",
+                  "title": "ClientKey",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "EX",
+                  "title": "AppID",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "number": {
+                  "description": "12345678",
+                  "title": "DeviceID",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "number"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "HTTP": {
+          "type": "Http",
+          "inputs": {
+            "uri": "https://indigostagingwebservice.azurewebsites.net/SKMobilityWS.asmx/GenerateToken",
+            "method": "GET",
+            "headers": {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Accept": "text/xml"
+            },
+            "queries": {
+              "ClientUID": "@{triggerBody()?['text']}",
+              "ClientKey": "@{triggerBody()?['text_1']}",
+              "AppID": "@{triggerBody()?['text_2']}",
+              "DeviceID": "@{triggerBody()?['number']}"
+            }
+          },
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "title": "Status",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "status": "@{body('HTTP')}"
+            }
+          },
+          "runAfter": {
+            "HTTP": [
+              "SUCCEEDED"
+            ]
+          }
+        }
+      },
+      "outputs": {},
+      "description": "This flow starts when it receives four required inputs: ClientUID, ClientKey, AppID, and DeviceID. It sends these values to a web service to request a token. The response is processed to extract a specific section containing the token information. The extracted section is then parsed to retrieve the actual token number. Finally, the flow responds with the token number and a success status. The flow ensures each step only runs after the previous one completes successfully, following a clear and logical sequence."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

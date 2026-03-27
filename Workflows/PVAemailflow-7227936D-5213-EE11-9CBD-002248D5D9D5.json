@@ -1,0 +1,108 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_sendmail": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedsendmail_22ac5"
+        },
+        "api": {
+          "name": "shared_sendmail"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "41232048-c908-4d05-b7d0-2cbc32854f73"
+          },
+          "type": "Request",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "EMAIL",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {
+            "Send_an_email_notification_(V3)": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "33bfd604-0b72-4e08-b589-3bce982372f9"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "outputflow": "email is send to@{triggerBody()['text']}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "outputflow": {
+                  "title": "OUTPUTFLOW",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "Send_an_email_notification_(V3)": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d3480ff8-bf14-4f29-afcc-cbb5db2708fd"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_sendmail",
+              "operationId": "SendEmailV3",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail"
+            },
+            "parameters": {
+              "request/to": "@{triggerBody()['text']};",
+              "request/subject": "Thanks from SmartKargo (kart2door). We appreciate your business",
+              "request/text": "<p>Thanks for giving us your email. Based on our discussion, if/as needed we will definitely come back to you on the status of your shipment. Thanks a lot for contacting us for help. We appreciate your business.<br>\n<br>\nSmartKargo Team.<br>\n<u>www.kart2door.com</u> <br>\n<u>www.smartkargo.com</u><br>\n1-855-590-1255</p>"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": "c9cd2c4e691a4646adc8aa592c88489b"
+  },
+  "schemaVersion": "1.0.0.0"
+}

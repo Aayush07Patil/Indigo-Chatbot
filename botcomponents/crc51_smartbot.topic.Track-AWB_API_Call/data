@@ -1,0 +1,309 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: SourceTrackAWB
+    description: This is the source from which Track AWB workflow is called.
+    inputSettings:
+      repeatCount: 0
+      defaultValue: Request_Detection_Workflow
+
+modelDescription: This runs the Track AWB API Call
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: BeginDialog
+      id: Gjp7Ao
+      input:
+        binding:
+          SkipNeedRefresh: true
+
+      dialog: crc51_smartbot.topic.RefreshToken
+
+    - kind: ConditionGroup
+      id: conditionGroup_clKTL3
+      conditions:
+        - id: conditionItem_wRTiKT
+          condition: =Topic.SourceTrackAWB = "Request_Detection_Workflow"
+          actions:
+            - kind: Question
+              id: Kfbgtm
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Topic.Var1
+              prompt: Provide me with your AWB number
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: Bsb5e8
+              input:
+                binding:
+                  UserInput: =Topic.Var1
+
+              output:
+                binding:
+                  predictionOutput: Topic.AIResponse
+
+              aIModelId: 68a6160a-8c74-4a40-8876-21ab3846a15e
+
+            - kind: ConditionGroup
+              id: ZwuP9x
+              conditions:
+                - id: Ar3cav
+                  condition: =Topic.AIResponse.structuredOutput.structuredOutput.AWB_Number = "NA"
+                  actions:
+                    - kind: SendActivity
+                      id: ZL8Jph
+                      activity: Wrong AWB Number
+
+                    - kind: GotoAction
+                      id: chszyb
+                      actionId: Kfbgtm
+
+              elseActions:
+                - kind: SetVariable
+                  id: setVariable_0eo6FB
+                  variable: Global.UserRequestAWBNumber
+                  value: =Topic.AIResponse.structuredOutput.structuredOutput.AWB_Number
+
+                - kind: SetVariable
+                  id: setVariable_xQdjgI
+                  variable: Global.UserRequestAWBPrefix
+                  value: =Topic.AIResponse.structuredOutput.structuredOutput.AWB_Prefix
+
+        - id: conditionItem_iPuw4t
+          condition: =Topic.SourceTrackAWB = "Complete_Intent_Detection_Workflow"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_4Hah6r
+              conditions:
+                - id: conditionItem_XvnVnG
+                  condition: =Global.UserRequestAWBNumber = "NA"
+                  actions:
+                    - kind: SendActivity
+                      id: sendActivity_wTYzsB
+                      activity: Looks like you missed the AWB number or your AWB Number is incorrect format.
+
+                    - kind: GotoAction
+                      id: V7dvbI
+                      actionId: Kfbgtm
+
+            - kind: ConditionGroup
+              id: conditionGroup_mRkJh5
+              conditions:
+                - id: conditionItem_9in4xZ
+                  condition: =Global.UserRequestAWBPrefix = "NA"
+                  actions:
+                    - kind: SetVariable
+                      id: setVariable_OH5NCj
+                      variable: Global.UserRequestAWBPrefix
+                      value: ="312"
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_S3O1St
+      input:
+        binding:
+          text: =Global.username
+          text_1: =Global.SessionID
+          text_2: =Global.UserRequestAWBPrefix
+          text_3: =Global.UserRequestAWBNumber
+          text_4: =Global.Station
+          text_5: =Global.TokenNumber
+
+      output:
+        binding:
+          fullapioutput: Topic.FullAPIOutput
+          lastactivity: Topic.LastActivity
+          trackingdetails: Topic.TrackingDetails
+
+      flowId: e512b00b-3884-f011-b4cb-7c1e520f13bf
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_F5LHat
+      input:
+        binding:
+          API_20output: =Topic.FullAPIOutput
+
+      output:
+        binding:
+          predictionOutput: Topic.APIResponseCheck
+
+      aIModelId: b4375853-8a12-4bee-a14f-c5796b301a90
+
+    - kind: ConditionGroup
+      id: conditionGroup_HQfiJJ
+      conditions:
+        - id: conditionItem_WobsUa
+          condition: =Topic.APIResponseCheck.structuredOutput.structuredOutput.Result_list = "1"
+
+        - id: conditionItem_CrBqPU
+          condition: =Topic.APIResponseCheck.structuredOutput.structuredOutput.Result_list = "0"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_FeFWgS
+              conditions:
+                - id: conditionItem_II4Syk
+                  condition: =Topic.APIResponseCheck.structuredOutput.structuredOutput.Error_response = "Session expired. Please login again."
+                  actions:
+                    - kind: BeginDialog
+                      id: Lvf6lA
+                      input:
+                        binding:
+                          SkipNeedRefresh: true
+
+                      dialog: crc51_smartbot.topic.RefreshToken
+
+                    - kind: GotoAction
+                      id: F5nCmY
+                      actionId: invokeFlowAction_S3O1St
+
+            - kind: SendActivity
+              id: sendActivity_w3tnF8
+              activity: "{Topic.APIResponseCheck.structuredOutput.structuredOutput.Error_response}"
+
+            - kind: Question
+              id: question_P1q968
+              interruptionPolicy:
+                allowInterruption: true
+
+              repeatCount: 0
+              variable: init:Topic.Var3
+              prompt: Do you want to try again?
+              defaultValue: =Blank()
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_qS4nzG
+              conditions:
+                - id: conditionItem_JDUcGL
+                  condition: =Topic.Var3 = true
+                  actions:
+                    - kind: GotoAction
+                      id: ko4M9i
+                      actionId: Kfbgtm
+
+                - id: conditionItem_AkTxVL
+                  condition: =Topic.Var3 = false
+                  actions:
+                    - kind: BeginDialog
+                      id: jIi9zA
+                      dialog: crc51_smartbot.topic.EndofConversation
+
+                - id: conditionItem_Mkh3pM
+                  condition: =IsBlank(Topic.Var3)
+                  actions:
+                    - kind: BeginDialog
+                      id: 7C1vnB
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_D0Um2V
+      input:
+        binding:
+          AWB_NUMBER: =Global.UserRequestAWBNumber
+          AWB_Prefix: =Global.UserRequestAWBPrefix
+          TrackingDetails: =Topic.TrackingDetails
+          UserInput: =Topic.LastActivity
+
+      output:
+        binding:
+          predictionOutput: Topic.LastActivityPrompt
+
+      aIModelId: 56b8c0c5-0cc2-445b-a740-685620093271
+
+    - kind: ConditionGroup
+      id: conditionGroup_Kdr0BB
+      conditions:
+        - id: conditionItem_jfZFzU
+          condition: =Topic.LastActivityPrompt.structuredOutput.structuredOutput.Details = "0"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_JnUtDJ
+              activity: "{Topic.LastActivityPrompt.structuredOutput.structuredOutput.Response}"
+
+            - kind: BeginDialog
+              id: jpPhAi
+              dialog: crc51_smartbot.topic.EndofConversation
+
+    - kind: Question
+      id: question_EWfxYc
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.Var2
+      prompt: "{Topic.LastActivityPrompt.structuredOutput.structuredOutput.Response}. Do you want more details"
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Yes
+              displayName: Yes
+
+            - id: No
+              displayName: No
+
+        displayName: EmbeddedEntity-NBH6bQ
+
+    - kind: ConditionGroup
+      id: conditionGroup_YQLgcp
+      conditions:
+        - id: conditionItem_68uDLx
+          condition: =Topic.Var2 = 'crc51_smartbot.topic.Track-AWB_API_Call.main.question_EWfxYc'.Yes
+          actions:
+            - kind: SendActivity
+              id: sendActivity_wKiCVa
+              activity: "{Topic.TrackingDetails}"
+
+    - kind: BeginDialog
+      id: Bpeae6
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType:
+  properties:
+    SourceTrackAWB:
+      displayName: SourceTrackAWB
+      description: This is the source from which Track AWB workflow is called.
+      type: String
+
+outputType:
+  properties:
+    LastActivity:
+      displayName: LastActivity
+      type: String
+
+    LastActivityPrompt:
+      displayName: LastActivityPrompt
+      type:
+        kind: Record
+        properties:
+          finishReason:
+            displayName: Finish Reason
+            order: 0
+            type: String
+
+          structuredOutput:
+            order: 2
+            type:
+              kind: Record
+              properties:
+                structuredOutput:
+                  order: 0
+                  type:
+                    kind: Record
+                    properties:
+                      Response:
+                        displayName: Response
+                        order: 0
+                        type: String
+
+          text:
+            displayName: Text
+            order: 1
+            type: String
+
+    TrackingDetails:
+      displayName: TrackingDetails
+      type: String

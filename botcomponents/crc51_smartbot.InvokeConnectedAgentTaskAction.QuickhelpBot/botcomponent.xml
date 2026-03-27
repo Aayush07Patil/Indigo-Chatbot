@@ -1,0 +1,11 @@
+<botcomponent schemaname="crc51_smartbot.InvokeConnectedAgentTaskAction.QuickhelpBot">
+  <componenttype>9</componenttype>
+  <description>This agent provides step-by-step guidance using uploaded documentation , presenting clear explanatations along with relevent images to help users understood processes and procedures easily.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Quickhelp Bot</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

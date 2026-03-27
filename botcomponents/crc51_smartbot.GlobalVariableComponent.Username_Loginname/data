@@ -1,0 +1,6 @@
+kind: Variable
+name: Username_Loginname
+scope: Conversation
+isExternalInitializationAllowed: true
+initializationTimeoutInMilliseconds: 0
+aIVisibility: Hidden

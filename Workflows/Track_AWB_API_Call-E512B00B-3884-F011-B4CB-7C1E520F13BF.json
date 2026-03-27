@@ -1,0 +1,416 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "Please enter your input",
+                  "title": "LoginName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "Please enter your input",
+                  "title": "SessionId",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "Please enter your input",
+                  "title": "AWBPrefix",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_3": {
+                  "description": "Please enter your input",
+                  "title": "AWBNumber",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_4": {
+                  "description": "Please enter your input",
+                  "title": "Station",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_5": {
+                  "description": "Please enter your input",
+                  "title": "TokenNumber",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4",
+                "text_5"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b8f61c18-7224-4f8a-9c5f-72fbce5df764"
+          }
+        }
+      },
+      "actions": {
+        "HTTP": {
+          "type": "Http",
+          "inputs": {
+            "uri": "https://indigostagingwebservice.azurewebsites.net/SKMobilityWS.asmx/GetTrackingInfoV2",
+            "method": "GET",
+            "headers": {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Accept": "text/xml"
+            },
+            "queries": {
+              "LoginName": "@{triggerBody()?['text']}",
+              "SessionId": "@{triggerBody()?['text_1']}",
+              "AWBPrefix": "@{triggerBody()?['text_2']}",
+              "AWBNumber": "@{triggerBody()?['text_3']}",
+              "Station": "@{triggerBody()?['text_4']}",
+              "TokenNumber": "@{triggerBody()?['text_5']}"
+            }
+          },
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "description": "",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lastactivity": {
+                  "title": "LastActivity",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "trackingdetails": {
+                  "title": "TrackingDetails",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "fullapioutput": {
+                  "title": "FullAPIOutput",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "lastactivity": "@{body('Parse_JSON')?['Table7']}",
+              "trackingdetails": "@{body('Create_HTML_table')}",
+              "fullapioutput": "@{body('HTTP')}"
+            }
+          },
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Parse_JSON": {
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@outputs('ExtractJSON')",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "Table": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ErrorCode": {
+                        "type": "integer"
+                      },
+                      "ErrorDesc": {
+                        "type": "string"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table1": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "AWBNumber": {
+                        "type": "string"
+                      },
+                      "Station": {
+                        "type": "string"
+                      },
+                      "Milestone": {
+                        "type": "string"
+                      },
+                      "Pieces": {
+                        "type": "integer"
+                      },
+                      "PiecesWeight": {
+                        "type": "string"
+                      },
+                      "UOM": {
+                        "type": "string"
+                      },
+                      "FlightNo": {
+                        "type": "string"
+                      },
+                      "FlightDate": {
+                        "type": "string"
+                      },
+                      "Origin": {
+                        "type": "string"
+                      },
+                      "Destination": {
+                        "type": "string"
+                      },
+                      "ULDNO": {
+                        "type": "string"
+                      },
+                      "OrderBy": {
+                        "type": "integer"
+                      },
+                      "UpdatedOn": {
+                        "type": "string"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table2": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "AWBNumber": {
+                        "type": "string"
+                      },
+                      "Station": {
+                        "type": "string"
+                      },
+                      "Milestone": {
+                        "type": "string"
+                      },
+                      "Pieces": {
+                        "type": "integer"
+                      },
+                      "PiecesWeight": {
+                        "type": "string"
+                      },
+                      "UOM": {
+                        "type": "string"
+                      },
+                      "FlightNo": {
+                        "type": "string"
+                      },
+                      "FlightDate": {
+                        "type": "string"
+                      },
+                      "Origin": {
+                        "type": "string"
+                      },
+                      "Destination": {
+                        "type": "string"
+                      },
+                      "ULDNO": {
+                        "type": "string"
+                      },
+                      "OrderBy": {
+                        "type": "integer"
+                      },
+                      "UpdatedOn": {
+                        "type": "string"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table3": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "Table4": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "Table5": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "MaxConCount": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table6": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "StationCount": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table7": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "LastActivity": {
+                        "type": "string"
+                      },
+                      "Description": {
+                        "type": "string"
+                      }
+                    },
+                    "required": []
+                  }
+                },
+                "Table8": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "Table9": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": []
+            }
+          },
+          "runAfter": {
+            "ExtractJSON": [
+              "Succeeded"
+            ]
+          }
+        },
+        "ExtractJSON": {
+          "type": "Compose",
+          "inputs": "@split(split(body('HTTP'), 'RESULT_START:')[1], ':RESULT_END')[0]",
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Create_HTML_table": {
+          "type": "Table",
+          "inputs": {
+            "from": "@body('Filter_array')",
+            "format": "HTML",
+            "columns": [
+              {
+                "header": "Station",
+                "value": "@item()?['Station']"
+              },
+              {
+                "header": "Milestone",
+                "value": "@item()?['Milestone']"
+              },
+              {
+                "header": "Pcs",
+                "value": "@item()?['Pieces']"
+              },
+              {
+                "header": "Wt",
+                "value": "@item()?['PiecesWeight']"
+              },
+              {
+                "header": "Updated On ",
+                "value": "@item()?['UpdatedOn']"
+              }
+            ]
+          },
+          "runAfter": {
+            "Filter_array": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose": {
+          "type": "Compose",
+          "inputs": "@concat('<style>\r\ntable { border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; }\r\nth { background-color: #FF6C37; color: white; padding: 12px; text-align: left; }\r\ntd { border: 1px solid #ddd; padding: 10px; }\r\ntr:nth-child(even) { background-color: #f9f9f9; }\r\ntr:hover { background-color: #f1f1f1; }\r\n</style>\r\n', outputs('Create_HTML_table'))",
+          "runAfter": {
+            "Create_HTML_table": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Filter_array": {
+          "type": "Query",
+          "inputs": {
+            "from": "@body('Parse_JSON')?['Table1']",
+            "where": "@not(equals(item()?['Milestone'], 'Delivered Saved'))"
+          },
+          "runAfter": {
+            "Parse_JSON": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {},
+      "description": "When an agent calls the flow and send back a response."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

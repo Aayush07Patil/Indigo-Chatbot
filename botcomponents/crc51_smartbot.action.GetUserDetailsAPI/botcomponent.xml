@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.action.GetUserDetailsAPI">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>GetUserDetailsAPI</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

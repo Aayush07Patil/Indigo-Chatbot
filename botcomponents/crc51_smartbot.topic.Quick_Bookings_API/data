@@ -1,0 +1,1166 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: SourceQuickBookingWorkflow
+    inputSettings:
+      repeatCount: 0
+      defaultValue: Request_Detection_Workflow
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: BeginDialog
+      id: sHoX45
+      input:
+        binding:
+          SkipNeedRefresh: true
+
+      dialog: crc51_smartbot.topic.RefreshToken
+
+    - kind: ConditionGroup
+      id: conditionGroup_U8h2IO
+      conditions:
+        - id: conditionItem_AcsNpU
+          condition: =Topic.SourceQuickBookingWorkflow = "Get_Flights_Workflow"
+          actions:
+            - kind: GotoAction
+              id: jHJX0Y
+              actionId: IXCC2y
+
+            - kind: Question
+              id: 2o0gks
+              interruptionPolicy:
+                allowInterruption: true
+
+              repeatCount: 0
+              variable: Topic.Var11
+              prompt: Just to confirm you are making a Booking from {Global.User_Origin_IATA_Request} to {Global.User_Destination_IATA_Request} for {Global.User_Date_request}
+              defaultValue: =Blank()
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: RK7KKH
+              conditions:
+                - id: q762Ts
+                  condition: =Topic.Var11 = true
+
+                - id: gVOF7q
+                  condition: =Topic.Var11 = false
+                  actions:
+                    - kind: GotoAction
+                      id: EfyXfX
+                      actionId: question_SSYn2w
+
+                - id: conditionItem_quDBeI
+                  condition: =IsBlank(Topic.Var11)
+                  actions:
+                    - kind: BeginDialog
+                      id: F7cgM0
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+            - kind: Question
+              id: IXCC2y
+              interruptionPolicy:
+                allowInterruption: false
+                interruptionTopicListFilter:
+                  kind: IncludeSelectedTopics
+
+              variable: Topic.Var3
+              prompt: Okay give me the Piece count, Weight (KG) and if you are looking for any particular flight number to book the data on.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: CXKZSN
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.Var3
+
+              output:
+                binding:
+                  predictionOutput: Topic.BookingBasicDetails
+
+              aIModelId: 6c4a37f5-2f6a-45c8-ba61-2067eb912b34
+
+            - kind: SetVariable
+              id: WrzEq3
+              variable: Global.Peices
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Pcs
+
+            - kind: SetVariable
+              id: ptVvgP
+              variable: Global.Weight
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Weight
+
+            - kind: SetVariable
+              id: fGByiY
+              variable: Global.UserFlightNumberRequest
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.FlightNumber
+
+            - kind: SetVariable
+              id: setVariable_uhhhpO
+              variable: Global.User_Product_Type
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductType
+
+            - kind: SetVariable
+              id: setVariable_D3TXbl
+              variable: Global.User_Commodity_Code
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.CommodityCode
+
+            - kind: SetVariable
+              id: setVariable_RDJGQs
+              variable: Global.User_SHC_Code
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Shc_code
+
+            - kind: SetVariable
+              id: setVariable_3pZh24
+              variable: Global.User_Prod_Description
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductDescriptions
+
+        - id: conditionItem_8f7u01
+          condition: =Topic.SourceQuickBookingWorkflow = "Request_Detection_Workflow"
+          actions:
+            - kind: GotoAction
+              id: DDRvRM
+              actionId: setVariable_H7s9vj
+
+            - kind: Question
+              id: k3ChLM
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Topic.Var1
+              prompt: Okay provide me with Origin, Destination, Date, Piece count, Weight (KG) and if you are looking for any particular flight number to book the data on.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: y9NsvN
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.Var1
+
+              output:
+                binding:
+                  predictionOutput: Topic.BookingBasicDetails
+
+              aIModelId: 6c4a37f5-2f6a-45c8-ba61-2067eb912b34
+
+            - kind: SetVariable
+              id: SsxVxr
+              variable: Global.User_Origin_Request
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_city
+
+            - kind: SetVariable
+              id: mqu6fB
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: SetVariable
+              id: 9WWPia
+              variable: Global.User_Destination_Request
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.destination_city
+
+            - kind: SetVariable
+              id: 0MSRcf
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: SetVariable
+              id: zOHu0F
+              variable: Global.User_Date_request
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_date
+
+            - kind: SetVariable
+              id: Jln9Ds
+              variable: Global.Peices
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Pcs
+
+            - kind: SetVariable
+              id: MZFJx1
+              variable: Global.Weight
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Weight
+
+            - kind: SetVariable
+              id: xPey1Y
+              variable: Global.UserFlightNumberRequest
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.FlightNumber
+
+            - kind: SetVariable
+              id: jrX2bb
+              variable: Global.User_Product_Type
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductType
+
+            - kind: SetVariable
+              id: unqoKG
+              variable: Global.User_Commodity_Code
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.CommodityCode
+
+            - kind: SetVariable
+              id: w2NQH6
+              variable: Global.User_SHC_Code
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Shc_code
+
+            - kind: SetVariable
+              id: uAQdMw
+              variable: Global.User_Prod_Description
+              value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductDescriptions
+
+            - kind: SetVariable
+              id: setVariable_H7s9vj
+              variable: Global.User_Origin_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_RqWYBy
+              variable: Global.User_Origin_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_lzq75T
+              variable: Global.User_Destination_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_tJpkj1
+              variable: Global.User_Destination_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_JNqn1P
+              variable: Global.User_Date_request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_xWzgdF
+              variable: Global.User_Product_Type
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_SxWgjc
+              variable: Global.User_SHC_Code
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_uyUxBy
+              variable: Global.UserFlightNumberRequest
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_AMY07n
+              variable: Global.Weight
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_lRSf8s
+              variable: Global.Peices
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_IiI7YT
+              variable: Global.User_Commodity_Code
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_aerD71
+              variable: Global.User_Prod_Description
+              value: NA
+
+        - id: conditionItem_Yi3zHh
+          condition: =Topic.SourceQuickBookingWorkflow = "Complete_Intent_Detection_Workflow"
+
+        - id: conditionItem_Z9ZmZO
+          condition: =Topic.SourceQuickBookingWorkflow = "Request_Quote_Workflow"
+          actions:
+            - kind: SetVariable
+              id: setVariable_6GmJJu
+              variable: Global.User_Date_request
+              value: =Left(Global.UserRequestDateWithT, 10)
+
+            - kind: GotoAction
+              id: DHouYn
+              actionId: question_5HvyPq
+
+            - kind: Question
+              id: question_EhR7JL
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var12
+              prompt: "To confirm you want to make a booking from {Global.User_Origin_IATA_Request} to {Global.User_Destination_IATA_Request} for {Global.User_Date_request}. {Global.Peices} pcs. {Global.Weight} kgs. "
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_f3IGIO
+              conditions:
+                - id: conditionItem_SoIxxR
+                  condition: =Topic.Var12 = true
+
+                - id: conditionItem_1lzFMC
+                  condition: =Topic.Var12 = false
+                  actions:
+                    - kind: GotoAction
+                      id: juTQra
+                      actionId: k3ChLM
+
+                - id: conditionItem_etQjWz
+                  condition: =IsBlank(Topic.Var12)
+                  actions:
+                    - kind: BeginDialog
+                      id: BoJyCC
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+            - kind: Question
+              id: question_5HvyPq
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var13
+              prompt: If you want to book on a specific flight number please provide it
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_s0ky4W
+              input:
+                binding:
+                  Text_20input: =Topic.Var13
+
+              output:
+                binding:
+                  predictionOutput: Topic.Var14
+
+              aIModelId: 7b240b26-29e1-45a8-b932-69e747c6ca49
+
+            - kind: ConditionGroup
+              id: conditionGroup_oMRI27
+              conditions:
+                - id: conditionItem_uaSOhe
+                  condition: =Topic.Var14.structuredOutput.isValid = true
+                  actions:
+                    - kind: SetVariable
+                      id: YvowBd
+                      variable: Global.UserFlightNumberRequest
+                      value: =Topic.Var14.structuredOutput.flightNumber
+
+                    - kind: SetVariable
+                      id: HupPAp
+                      variable: Global.FlightNumberAsked
+                      value: true
+
+              elseActions:
+                - kind: Question
+                  id: question_gRIVQZ
+                  interruptionPolicy:
+                    allowInterruption: true
+
+                  variable: Topic.Var13
+                  prompt: |-
+                    That doesn't look like a valid  flight number.
+
+                    Please provide a valid flight number 
+                  entity:
+                    kind: StringPrebuiltEntity
+                    sensitivityLevel: None
+
+                - kind: GotoAction
+                  id: 6yrZ0y
+                  actionId: invokeAIBuilderModelAction_s0ky4W
+
+      elseActions:
+        - kind: Question
+          id: question_SSYn2w
+          interruptionPolicy:
+            allowInterruption: true
+
+          variable: init:Topic.Var1
+          prompt: Okay provide me with Origin, Destination, Date, Peice count, Weight (KG) and if you are looking for any particular flight number to book the data on.
+          entity: StringPrebuiltEntity
+
+        - kind: InvokeAIBuilderModelAction
+          id: invokeAIBuilderModelAction_VLVtAa
+          input:
+            binding:
+              TodaysDate: =Global.TodayDateTime
+              UserInput: =Topic.Var1
+
+          output:
+            binding:
+              predictionOutput: Topic.BookingBasicDetails
+
+          aIModelId: 6c4a37f5-2f6a-45c8-ba61-2067eb912b34
+
+        - kind: SetVariable
+          id: setVariable_FieNdJ
+          variable: Global.User_Origin_Request
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_city
+
+        - kind: SetVariable
+          id: setVariable_lsqnhc
+          variable: Global.User_Origin_IATA_Request
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_city_code
+
+        - kind: SetVariable
+          id: setVariable_Sx4gJi
+          variable: Global.User_Destination_Request
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.destination_city
+
+        - kind: SetVariable
+          id: setVariable_T1uMih
+          variable: Global.User_Destination_IATA_Request
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.destination_city_code
+
+        - kind: SetVariable
+          id: setVariable_QlJVeX
+          variable: Global.User_Date_request
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.departure_date
+
+        - kind: SetVariable
+          id: setVariable_Ov1dMa
+          variable: Global.Peices
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Pcs
+
+        - kind: SetVariable
+          id: setVariable_Fp1wUq
+          variable: Global.Weight
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Weight
+
+        - kind: SetVariable
+          id: nE3b0W
+          variable: Global.UserFlightNumberRequest
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.FlightNumber
+
+        - kind: SetVariable
+          id: fd4l75
+          variable: Global.User_Product_Type
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductType
+
+        - kind: SetVariable
+          id: BEuQbu
+          variable: Global.User_Commodity_Code
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.CommodityCode
+
+        - kind: SetVariable
+          id: ha5Red
+          variable: Global.User_SHC_Code
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.Shc_code
+
+        - kind: SetVariable
+          id: BfqRCx
+          variable: Global.User_Prod_Description
+          value: =Topic.BookingBasicDetails.structuredOutput.structuredOutput.ProductDescriptions
+
+    - kind: ConditionGroup
+      id: conditionGroup_2ldnzi
+      conditions:
+        - id: conditionItem_nUR0B9
+          condition: =Global.User_Origin_IATA_Request = "NA"
+          actions:
+            - kind: Question
+              id: question_RB9DyU
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var5
+              prompt: Kindly specify the origin city or airport for the shipment.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_14KruU
+              input:
+                binding:
+                  UserInput: =Topic.Var5
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetOriginAgainResponse
+
+              aIModelId: 46761c16-33f8-44de-b1ed-4824c9e119e0
+
+            - kind: ConditionGroup
+              id: conditionGroup_GlOVNa
+              conditions:
+                - id: conditionItem_TYxDaW
+                  condition: =Topic.GetOriginAgainResponse.structuredOutput.structuredOutput.departure_city_code = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_msT2Ul
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var5
+                      prompt: Sorry, I couldn’t identify the origin. Please provide the departure city or airport.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: G0AfRw
+                      actionId: invokeAIBuilderModelAction_14KruU
+
+            - kind: SetVariable
+              id: setVariable_3a0BIC
+              variable: Global.User_Origin_Request
+              value: =Topic.GetOriginAgainResponse.structuredOutput.structuredOutput.departure_city
+
+            - kind: SetVariable
+              id: setVariable_e6Ajug
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.GetOriginAgainResponse.structuredOutput.structuredOutput.departure_city_code
+
+    - kind: ConditionGroup
+      id: conditionGroup_79cVxB
+      conditions:
+        - id: conditionItem_jibtZt
+          condition: =Global.User_Destination_IATA_Request = "NA"
+          actions:
+            - kind: Question
+              id: question_Wpwzia
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var6
+              prompt: Kindly specify the destination city or airport for the shipment.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_gX0F30
+              input:
+                binding:
+                  UserInput: =Topic.Var6
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetDestinationAgainResponse
+
+              aIModelId: 4adafea9-929d-4568-b2e4-ac8446070aaf
+
+            - kind: ConditionGroup
+              id: conditionGroup_JXSsJh
+              conditions:
+                - id: conditionItem_KTGVAX
+                  condition: =Topic.GetDestinationAgainResponse.structuredOutput.structuredOutput.destination_city_code = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_RvLneK
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var6
+                      prompt: Sorry, I couldn’t identify the Destination. Please provide the Arrival city or airport.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: q7myYp
+                      actionId: invokeAIBuilderModelAction_gX0F30
+
+            - kind: SetVariable
+              id: setVariable_QmKgrW
+              variable: Global.User_Destination_Request
+              value: =Topic.GetDestinationAgainResponse.structuredOutput.structuredOutput.destination_city
+
+            - kind: SetVariable
+              id: setVariable_x0cZ05
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.GetDestinationAgainResponse.structuredOutput.structuredOutput.destination_city_code
+
+    - kind: ConditionGroup
+      id: conditionGroup_lu9KBq
+      conditions:
+        - id: conditionItem_MTmTXd
+          condition: =Global.User_Date_request = "NA"
+          actions:
+            - kind: Question
+              id: question_wzxkxg
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var7
+              prompt: Please provide the shipment date.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_IBPzaB
+              input:
+                binding:
+                  Text_20input: =Topic.Var7
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetDateAgainResponse
+
+              aIModelId: 0d48f204-2926-4e64-8931-f62bcd46d776
+
+            - kind: SetVariable
+              id: setVariable_tTSkNl
+              variable: Global.CurrentDate
+              value: =DateValue(Now())
+
+            - kind: SetVariable
+              id: setVariable_25sWEJ
+              variable: Global.User_date_response
+              value: =DateValue(Topic.GetDateAgainResponse.structuredOutput.date)
+
+            - kind: ConditionGroup
+              id: conditionGroup_5ZLEpc
+              conditions:
+                - id: conditionItem_4Hn09K
+                  condition: =Topic.GetDateAgainResponse.structuredOutput.date = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_z52foN
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var7
+                      prompt: Shipment date not identified. Please enter the dispatch date to proceed.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: UYpMJG
+                      actionId: invokeAIBuilderModelAction_IBPzaB
+
+                - id: conditionItem_UTXCGP
+                  condition: =Global.User_date_response <= Today()
+                  actions:
+                    - kind: Question
+                      id: question_oxM9lF
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var7
+                      prompt: We can only look for current or future date for bookings. Please provide a valid date
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: o2a4qZ
+                      actionId: invokeAIBuilderModelAction_IBPzaB
+
+            - kind: SetVariable
+              id: setVariable_UTCoBS
+              variable: Global.User_Date_request
+              value: =Topic.GetDateAgainResponse.structuredOutput.date
+
+    - kind: ConditionGroup
+      id: conditionGroup_wbRJwh
+      conditions:
+        - id: conditionItem_qVNp0a
+          condition: =Global.Peices = "NA" || IsBlank(Global.Peices)
+          actions:
+            - kind: Question
+              id: question_h1Gu7s
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var8
+              prompt: Okay How many Pieces of cargo are you looking to book.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_GiWSCd
+              input:
+                binding:
+                  UserInput: =Topic.Var8
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetPcsAgainResponse
+
+              aIModelId: 906145b7-c268-4386-81d6-5acd25950f6a
+
+            - kind: ConditionGroup
+              id: conditionGroup_2DNNJi
+              conditions:
+                - id: conditionItem_vnCoZ2
+                  condition: =Topic.GetPcsAgainResponse.structuredOutput.structuredOutput.Pcs = "NA"
+                  actions:
+                    - kind: GotoAction
+                      id: 6j8Yt3
+                      actionId: question_h1Gu7s
+
+            - kind: SetVariable
+              id: setVariable_gc147L
+              variable: Global.Peices
+              value: =Topic.GetPcsAgainResponse.structuredOutput.structuredOutput.Pcs
+
+    - kind: ConditionGroup
+      id: conditionGroup_R5GyFi
+      conditions:
+        - id: conditionItem_4Rnywo
+          condition: =Global.Weight = "NA" || IsBlank(Global.Weight)
+          actions:
+            - kind: Question
+              id: question_Ihh1RJ
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var9
+              prompt: What is the total Weight of the cargo you are booking.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_bpA7nH
+              input:
+                binding:
+                  UserInput: =Topic.Var9
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetWeightAgainResponse
+
+              aIModelId: e6b5d6f4-e518-4ae6-8ffd-fb271e5a5872
+
+            - kind: ConditionGroup
+              id: conditionGroup_OqFs12
+              conditions:
+                - id: conditionItem_bGDN7B
+                  condition: =Topic.GetWeightAgainResponse.structuredOutput.structuredOutput.Weight = "NA"
+
+            - kind: SetVariable
+              id: setVariable_0tGucV
+              variable: Global.Weight
+              value: =Topic.GetWeightAgainResponse.structuredOutput.structuredOutput.Weight
+
+            - kind: ConditionGroup
+              id: conditionGroup_KjKc0x
+              conditions:
+                - id: conditionItem_sa15rZ
+                  condition: =Global.FlightNumberAsked = false
+                  actions:
+                    - kind: Question
+                      id: wHgvA8
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Global.UserFlightNumberRequest
+                      prompt: Do you want to provide a specific flight number?
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: InvokeAIBuilderModelAction
+                      id: mj5pyo
+                      input:
+                        binding:
+                          Text_20input: =Global.UserFlightNumberRequest
+
+                      output:
+                        binding:
+                          predictionOutput: Topic.User_Flight_Number_Response
+
+                      aIModelId: 49df53fb-f7fb-40da-abb0-73dfaf0c2a2e
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_WKzxXC
+                      conditions:
+                        - id: conditionItem_xHIlye
+                          condition: =Topic.User_Flight_Number_Response.structuredOutput.flight_number = "NA"
+                          actions:
+                            - kind: SetVariable
+                              id: setVariable_O82ti6
+                              variable: Global.UserFlightNumberRequest
+                              value: =""
+
+                      elseActions:
+                        - kind: SetVariable
+                          id: setVariable_RtyLwC
+                          variable: Global.UserFlightNumberRequest
+                          value: =Topic.User_Flight_Number_Response.structuredOutput.flight_number
+
+                    - kind: SetVariable
+                      id: setVariable_RdG7Bb
+                      variable: Global.FlightNumberAsked
+                      value: true
+
+    - kind: ConditionGroup
+      id: conditionGroup_n7yoep
+      conditions:
+        - id: conditionItem_2OdA9e
+          condition: =Global.User_Product_Type = "NA" || IsBlank(Global.User_Product_Type)
+          actions:
+            - kind: SetVariable
+              id: setVariable_xRvz7S
+              variable: Global.User_Product_Type
+              value: GENERAL
+
+    - kind: ConditionGroup
+      id: conditionGroup_mQXMVz
+      conditions:
+        - id: conditionItem_H0ldho
+          condition: =Global.User_Commodity_Code = "NA" || IsBlank(Global.User_Commodity_Code)
+          actions:
+            - kind: SetVariable
+              id: setVariable_THhz5q
+              variable: Global.User_Commodity_Code
+              value: GEN
+
+            - kind: SetVariable
+              id: setVariable_PYvSfK
+              variable: Global.User_SHC_Code
+              value: GEN
+
+            - kind: SetVariable
+              id: setVariable_oIBysN
+              variable: Global.User_Prod_Description
+              value: GENERAL CARGO
+
+    - kind: ConditionGroup
+      id: conditionGroup_8NfnVC
+      conditions:
+        - id: conditionItem_pNHrtw
+          condition: =Global.UserFlightNumberRequest = "NA" || IsBlank(Global.UserFlightNumberRequest)
+          actions:
+            - kind: SetVariable
+              id: setVariable_LVEazx
+              variable: Global.UserFlightNumberRequest
+              value: =""
+
+    - kind: Question
+      id: question_uI8UGW
+      interruptionPolicy:
+        allowInterruption: true
+
+      repeatCount: 0
+      variable: init:Topic.Var4
+      prompt: "So to confirm, You Want to make a Booking from {Global.User_Origin_IATA_Request} to {Global.User_Destination_IATA_Request} for {Global.User_Date_request} of {Global.Peices} pcs and {Global.Weight} kgs. "
+      defaultValue: =Blank()
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: conditionGroup_fopu9o
+      conditions:
+        - id: conditionItem_yapXzk
+          condition: =Topic.Var4 = true
+
+        - id: conditionItem_PAARSO
+          condition: =Topic.Var4 = false
+          actions:
+            - kind: GotoAction
+              id: YEsZbz
+              actionId: question_SSYn2w
+
+        - id: conditionItem_3Pdil0
+          condition: =IsBlank(Topic.Var4)
+          actions:
+            - kind: BeginDialog
+              id: SZ1eTp
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: SetVariable
+      id: uSj3Pf
+      variable: Global.UserRequestAWBPrefix
+      value: =Text(312)
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_RkG39X
+      input:
+        binding:
+          text: =Global.username
+          text_1: =Global.SessionID
+          text_10: =Global.User_Date_request
+          text_11: =Global.UserFlightNumberRequest
+          text_12: K
+          text_13: ="10.0,10.0,10.0," & Text(Global.Peices) & "," & Text(Global.Weight) & ",0/"
+          text_14: Cms
+          text_15: "0"
+          text_16: "0"
+          text_17: PX
+          text_18: =Global.TokenNumber
+          text_19: "0.01"
+          text_2: =Global.UserRequestAWBPrefix
+          text_20: =Global.User_SHC_Code
+          text_21: =Global.User_Prod_Description
+          text_22: =Global.UserAgentCode
+          text_3: =Global.User_Origin_IATA_Request
+          text_4: =Global.User_Destination_IATA_Request
+          text_5: =Global.User_Commodity_Code
+          text_6: =Global.User_Product_Type
+          text_7: =Global.Peices
+          text_8: =Global.Weight
+          text_9: =Global.Weight
+
+      output:
+        binding:
+          fullresponse: Topic.FullResponse
+
+      flowId: d2a21e49-8a8d-f011-b4cc-7ced8d2840d4
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_9I72ab
+      input:
+        binding:
+          AWB_20Prefix: ="312"
+          Full_20API_20Response: =Topic.FullResponse
+
+      output:
+        binding:
+          predictionOutput: Topic.Var2
+
+      aIModelId: 758884cc-5991-40d4-9278-51a423303637
+
+    - kind: ConditionGroup
+      id: conditionGroup_g4KgoP
+      conditions:
+        - id: conditionItem_I2ZlAz
+          condition: =Topic.Var2.structuredOutput.structuredOutput.IsValid = "NO"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_YcqDFP
+              activity: "{Topic.Var2.structuredOutput.structuredOutput.Response}"
+
+            - kind: SendActivity
+              id: sendActivity_KDw2IM
+              activity: Try with different inputs
+
+            - kind: SetVariable
+              id: setVariable_FNPqEf
+              variable: Global.FlightNumberAsked
+              value: false
+
+            - kind: SetVariable
+              id: ASIBaC
+              variable: Global.User_Origin_Request
+              value: NA
+
+            - kind: SetVariable
+              id: MDXkWC
+              variable: Global.User_Origin_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: 00fvbR
+              variable: Global.User_Destination_Request
+              value: NA
+
+            - kind: SetVariable
+              id: Dn5Nsq
+              variable: Global.User_Destination_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: zEsyrt
+              variable: Global.User_Date_request
+              value: NA
+
+            - kind: SetVariable
+              id: 4RnTBP
+              variable: Global.Peices
+              value: NA
+
+            - kind: SetVariable
+              id: 7XmEBg
+              variable: Global.Weight
+              value: NA
+
+            - kind: SetVariable
+              id: jGNE5u
+              variable: Global.UserFlightNumberRequest
+              value: NA
+
+            - kind: SetVariable
+              id: C6j7UI
+              variable: Global.User_Product_Type
+              value: NA
+
+            - kind: SetVariable
+              id: G1VnJf
+              variable: Global.User_Commodity_Code
+              value: NA
+
+            - kind: SetVariable
+              id: H6KMAI
+              variable: Global.User_SHC_Code
+              value: NA
+
+            - kind: SetVariable
+              id: iH8NCY
+              variable: Global.User_Prod_Description
+              value: NA
+
+            - kind: SetVariable
+              id: DZuyuY
+              variable: Global.User_Origin_Request
+              value: NA
+
+            - kind: SetVariable
+              id: NcyNvz
+              variable: Global.User_Origin_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: yH4e6r
+              variable: Global.User_Destination_Request
+              value: NA
+
+            - kind: SetVariable
+              id: 2Uz40V
+              variable: Global.User_Destination_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: ljsRuK
+              variable: Global.User_Date_request
+              value: NA
+
+            - kind: SetVariable
+              id: GPfmtN
+              variable: Global.User_Product_Type
+              value: NA
+
+            - kind: SetVariable
+              id: 5nMm5d
+              variable: Global.User_SHC_Code
+              value: NA
+
+            - kind: SetVariable
+              id: v2jKqB
+              variable: Global.UserFlightNumberRequest
+              value: NA
+
+            - kind: SetVariable
+              id: KhQqPW
+              variable: Global.Weight
+              value: NA
+
+            - kind: SetVariable
+              id: VxMIxf
+              variable: Global.Peices
+              value: NA
+
+            - kind: SetVariable
+              id: c8YNbi
+              variable: Global.User_Commodity_Code
+              value: NA
+
+            - kind: SetVariable
+              id: 8qiTD0
+              variable: Global.User_Prod_Description
+              value: NA
+
+            - kind: GotoAction
+              id: zEDQQU
+              actionId: sHoX45
+
+      elseActions:
+        - kind: SendActivity
+          id: ajJiul
+          activity:
+            attachments:
+              - kind: AdaptiveCardTemplate
+                cardContent: |-
+                  ={
+                    type: "AdaptiveCard",
+                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                    version: "1.5",
+                    body: [
+                      {
+                        type: "FactSet",
+                        facts: [
+                          {
+                            title: "Flight:",
+                            value: Topic.Var2.structuredOutput.structuredOutput.Data.flightNumber
+                          },
+                          {
+                            title: "Time:",
+                            value: Topic.Var2.structuredOutput.structuredOutput.Data.deptTime
+                          },
+                          {
+                            title: "AWB:",
+                            value: Topic.Var2.structuredOutput.structuredOutput.Data.awbNumber
+                          },
+                          {
+                            title: "Status:",
+                            value: Topic.Var2.structuredOutput.structuredOutput.Data.status
+                          }
+                        ]
+                      }
+                    ]
+                  }
+
+        - kind: SendActivity
+          id: sendActivity_RGsexV
+          activity: "{Topic.Var2.structuredOutput.structuredOutput.Data.message}"
+
+    - kind: BeginDialog
+      id: lmBGoS
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType:
+  properties:
+    awbPrefix:
+      displayName: awbPrefix
+      type: String
+
+    BookingBasicDetails:
+      displayName: BookingBasicDetails
+      type:
+        kind: Record
+        properties:
+          finishReason:
+            displayName: Finish Reason
+            order: 0
+            type: String
+
+          structuredOutput:
+            order: 2
+            type:
+              kind: Record
+              properties:
+                structuredOutput:
+                  order: 0
+                  type:
+                    kind: Record
+                    properties:
+                      departure_city:
+                        displayName: departure_city
+                        order: 1
+                        type: String
+
+                      departure_city_code:
+                        displayName: departure_city_code
+                        order: 4
+                        type: String
+
+                      departure_date:
+                        displayName: departure_date
+                        order: 0
+                        type: String
+
+                      destination_city:
+                        displayName: destination_city
+                        order: 2
+                        type: String
+
+                      destination_city_code:
+                        displayName: destination_city_code
+                        order: 6
+                        type: String
+
+                      Pcs:
+                        displayName: Pcs
+                        order: 3
+                        type: String
+
+                      Weight:
+                        displayName: Weight
+                        order: 5
+                        type: String
+
+          text:
+            displayName: Text
+            order: 1
+            type: String
+
+    SourceQuickBookingWorkflow:
+      displayName: SourceQuickBookingWorkflow
+      description: This is the source form which we call the workflow.
+      type: String
+
+outputType: {}

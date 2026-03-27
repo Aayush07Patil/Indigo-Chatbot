@@ -1,0 +1,323 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "aayushESDBLR",
+                  "title": "loginName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "Please enter your input",
+                  "title": "sessionId",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "312",
+                  "title": "awbPrefix",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_3": {
+                  "description": "BLR",
+                  "title": "origin",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_4": {
+                  "description": "DEL",
+                  "title": "destination",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_5": {
+                  "description": "BBG",
+                  "title": "commodityCode",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_6": {
+                  "description": "GENERAL",
+                  "title": "productType",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_7": {
+                  "description": "10",
+                  "title": "pcs",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_8": {
+                  "description": "100",
+                  "title": "grossWt",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_9": {
+                  "description": "100",
+                  "title": "chargeableWt",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_10": {
+                  "description": "2025-09-10",
+                  "title": "fltDate",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_11": {
+                  "description": "Please enter your input",
+                  "title": "fltNumber",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_12": {
+                  "description": "K",
+                  "title": "UOM",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_13": {
+                  "description": "10.0,10.0,10.0,10,100.0,0/",
+                  "title": "Dimensions",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_14": {
+                  "description": "Cms",
+                  "title": "Unit",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_15": {
+                  "description": "0",
+                  "title": "dvCustom",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_16": {
+                  "description": "0.0",
+                  "title": "declaredValue",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_17": {
+                  "description": "Please enter your input",
+                  "title": "payMode",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_18": {
+                  "description": "Please enter your input",
+                  "title": "TokenNumber",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_19": {
+                  "description": "0.01",
+                  "title": "volume",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_20": {
+                  "description": "BBG",
+                  "title": "shcCode",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_21": {
+                  "description": "BREAK BULK GENERAL CARGO",
+                  "title": "commodityDesc",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_22": {
+                  "description": "AgentCode",
+                  "title": "shippingAgentCode",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4",
+                "text_5",
+                "text_6",
+                "text_7",
+                "text_8",
+                "text_9",
+                "text_10",
+                "text_12",
+                "text_13",
+                "text_14",
+                "text_15",
+                "text_16",
+                "text_17",
+                "text_18",
+                "text_19",
+                "text_20",
+                "text_21",
+                "text_22"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b8f61c18-7224-4f8a-9c5f-72fbce5df764"
+          }
+        }
+      },
+      "actions": {
+        "HTTP": {
+          "type": "Http",
+          "inputs": {
+            "uri": "https://indigostagingwebservice.azurewebsites.net/SKMobilityWS.asmx/SaveBookingRequestWY",
+            "method": "GET",
+            "headers": {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "Accept": "text/xml"
+            },
+            "queries": {
+              "loginName": "@{triggerBody()?['text']}",
+              "sessionId": "@{triggerBody()?['text_1']}",
+              "awbPrefix": "@{triggerBody()?['text_2']}",
+              "origin": "@{triggerBody()?['text_3']}",
+              "destination": "@{triggerBody()?['text_4']}",
+              "shippingAgentCode": "@{triggerBody()?['text_22']}",
+              "commodityCode": "@{triggerBody()?['text_5']}",
+              "productType": "@{triggerBody()?['text_6']}",
+              "commodityDesc": "@{triggerBody()?['text_21']}",
+              "pcs": "@{triggerBody()?['text_7']}",
+              "grossWt": "@{triggerBody()?['text_8']}",
+              "chargeableWt": "@{triggerBody()?['text_9']}",
+              "fltDate": "@{triggerBody()?['text_10']}",
+              "fltNumber": "@{triggerBody()?['text_11']}",
+              "UOM": "@{triggerBody()?['text_12']}",
+              "Dimensions": "@{triggerBody()?['text_13']}",
+              "ShprAccountCode": "",
+              "ShprCity": "",
+              "ShprState": "",
+              "ShprName": "",
+              "ShprAdd": "",
+              "ShprPincode": "",
+              "ShprCountryCode": "",
+              "ShprContactNo": "",
+              "ConsAccountCode": "",
+              "ConsCity": "",
+              "ConsState": "",
+              "ConsName": "",
+              "ConsAdd": "",
+              "ConsPincode": "",
+              "ConsCountryCode": "",
+              "ConsContactNo": "",
+              "ScheduleID": "",
+              "ShprLat": "",
+              "ShprLong": "",
+              "ConsLat": "",
+              "ConsLong": "",
+              "ShprEmailID": "",
+              "ConsEmailID": "",
+              "Unit": "@{triggerBody()?['text_14']}",
+              "awbNumber": "",
+              "slac": "",
+              "dvCustom": "@{triggerBody()?['text_15']}",
+              "declaredValue": "@{triggerBody()?['text_16']}",
+              "payMode": "@{triggerBody()?['text_17']}",
+              "packagingInfo": "",
+              "TokenNumber": "@{triggerBody()?['text_18']}",
+              "volume": "@{triggerBody()?['text_19']}",
+              "shcCode": "@{triggerBody()?['text_20']}",
+              "multilegRoutes": ""
+            }
+          },
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "fullresponse": {
+                  "title": "FullResponse",
+                  "description": "",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "additionalProperties": {}
+            },
+            "statusCode": 200,
+            "body": {
+              "fullresponse": "@{body('HTTP')}"
+            }
+          },
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {},
+      "description": "When an agent calls the flow and send back a response."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

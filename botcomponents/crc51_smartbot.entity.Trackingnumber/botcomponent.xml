@@ -1,0 +1,12 @@
+<botcomponent schemaname="crc51_smartbot.entity.Trackingnumber">
+  <componenttype>11</componenttype>
+  <description>Shipment tracking number</description>
+  <iscustomizable>0</iscustomizable>
+  <language>1033</language>
+  <name>Tracking number</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

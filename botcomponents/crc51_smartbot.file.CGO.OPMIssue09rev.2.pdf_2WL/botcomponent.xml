@@ -1,0 +1,12 @@
+<botcomponent schemaname="crc51_smartbot.file.CGO.OPMIssue09rev.2.pdf_2WL">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in CGO.OPM Issue 09 rev.2.pdf</description>
+  <filedata mimetype="application/pdf">CGO.OPM%20Issue%2009%20rev.2.pdf</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>CGO.OPM Issue 09 rev.2.pdf</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,11 @@
+kind: GptComponentMetadata
+displayName: Quickhelp Bot
+responseInstructions:
+gptCapabilities:
+  webBrowsing: false
+  codeInterpreter: false
+
+aISettings:
+  model: {}
+  extensionData:
+    lastUsedCustomModel: {}

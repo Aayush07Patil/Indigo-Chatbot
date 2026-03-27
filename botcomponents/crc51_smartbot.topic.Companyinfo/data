@@ -1,0 +1,20 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Company info
+    triggerQueries:
+      - What do you guys do
+      - Who are you guys
+      - What is your company
+      - Tell me about your company
+      - Smartcargo
+      - What is SmartKargo
+      - SmartKargo
+      - Who is SmartKargo
+
+  actions:
+    - kind: SendActivity
+      id: sendActivity_tnmL8W
+      activity: The name of the company is SmartKargo (with a 'K'). We are a carrier, delivering packages at the speed of flight, coast to coast and to every region in between in the USA !  We cover the 48 contiguous states and reach 93% of the population. Our  service is ideal if as a shipper you are looking for a fast, cost efficient, reliable logistics partner. We have simple and transparent pricing and our key value proposition is access to a extensive air network with our key airline partners. Our technology is cloud based and we provide features such as live tracking for premium products. For more information you can refer to www.smartkargo.com and www.kart2door.com. Kart2door is our solution specific websites focussed on logistics.

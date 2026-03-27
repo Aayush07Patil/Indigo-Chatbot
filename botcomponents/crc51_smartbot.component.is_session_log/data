@@ -1,0 +1,4 @@
+kind: Variable
+name: is_session_log
+scope: Conversation
+isExternalInitializationAllowed: true

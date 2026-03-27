@@ -1,0 +1,381 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "description": "DEL",
+                  "title": "origin",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_1": {
+                  "description": "BOM",
+                  "title": "destination",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_2": {
+                  "description": "2025-09-10T00:00:00",
+                  "title": "from",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_3": {
+                  "description": "2025-09-11T00:00:00",
+                  "title": "to",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_4": {
+                  "description": "SURYBOMDOM",
+                  "title": "customerNumber",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_5": {
+                  "description": "Please enter your input",
+                  "title": "specialHandlingCodes",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_6": {
+                  "description": "GENERAL",
+                  "title": "producttype",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "text_7": {
+                  "description": "Please enter your input",
+                  "title": "commoditycode",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "number": {
+                  "description": "20",
+                  "title": "quantity",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_1": {
+                  "description": "200.0",
+                  "title": "weight",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_2": {
+                  "description": "40",
+                  "title": "width",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_3": {
+                  "description": "50",
+                  "title": "length",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_4": {
+                  "description": "30",
+                  "title": "height",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "boolean": {
+                  "description": "true",
+                  "title": "stackable",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "boolean_1": {
+                  "description": "true",
+                  "title": "turnable",
+                  "type": "boolean",
+                  "x-ms-content-hint": "BOOLEAN",
+                  "x-ms-dynamically-added": true
+                },
+                "text_8": {
+                  "description": "BULK",
+                  "title": "uLDType",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                },
+                "number_5": {
+                  "description": "20",
+                  "title": "totalPieces",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_6": {
+                  "description": "200.0",
+                  "title": "totalWeight",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_7": {
+                  "description": "1.20",
+                  "title": "totalVolume",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_8": {
+                  "description": "200.0",
+                  "title": "volumentricWeight",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                },
+                "number_9": {
+                  "description": "200.0",
+                  "title": "chargeableWeight",
+                  "type": "number",
+                  "x-ms-content-hint": "NUMBER",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text",
+                "text_1",
+                "text_2",
+                "text_3",
+                "text_4",
+                "text_6",
+                "number",
+                "number_1",
+                "number_2",
+                "number_3",
+                "number_4",
+                "boolean",
+                "boolean_1",
+                "text_8",
+                "number_5",
+                "number_6",
+                "number_7",
+                "number_8",
+                "number_9"
+              ]
+            }
+          },
+          "metadata": {
+            "operationMetadataId": "b8f61c18-7224-4f8a-9c5f-72fbce5df764"
+          }
+        }
+      },
+      "actions": {
+        "HTTP": {
+          "type": "Http",
+          "inputs": {
+            "uri": "https://indigostagingwebservice.azurewebsites.net/SKOffer.asmx/GetOffersRatesJson",
+            "method": "POST",
+            "body": {
+              "OfferRequest": {
+                "origin": "@triggerBody()?['text']",
+                "destination": "@triggerBody()?['text_1']",
+                "from": "@triggerBody()?['text_2']",
+                "to": "@triggerBody()?['text_3']",
+                "customerNumber": "@triggerBody()?['text_4']",
+                "specialHandlingCodes": "@ If(empty(triggerBody()?['text_5']),' ', triggerBody()?['text_5'])",
+                "producttype": "@triggerBody()?['text_6']",
+                "commoditycode": "@ If(empty(triggerBody()?['text_7']),' ', triggerBody()?['text_7'])",
+                "pieceGroups": [
+                  {
+                    "quantity": "@triggerBody()?['number']",
+                    "weight": "@triggerBody()?['number_1']",
+                    "width": "@triggerBody()?['number_2']",
+                    "length": "@triggerBody()?['number_3']",
+                    "height": "@triggerBody()?['number_4']",
+                    "stackable": "@triggerBody()?['boolean']",
+                    "turnable": "@triggerBody()?['boolean_1']",
+                    "uLDType": "@triggerBody()?['text_8']"
+                  }
+                ],
+                "shipmentTotals": [
+                  {
+                    "totalPieces": "@triggerBody()?['number_5']",
+                    "totalWeight": "@triggerBody()?['number_6']",
+                    "totalVolume": "@triggerBody()?['number_7']",
+                    "volumetricWeight": "@triggerBody()?['number_8']",
+                    "chargeableWeight": "@triggerBody()?['number_9']"
+                  }
+                ]
+              }
+            }
+          },
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "contentTransfer": {
+              "transferMode": "Chunked"
+            }
+          }
+        },
+        "Compose_-_Parse_Response": {
+          "type": "Compose",
+          "inputs": "@json(outputs('HTTP')?['body']?['d'])",
+          "runAfter": {
+            "HTTP": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Condition": {
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "not": {
+                  "equals": [
+                    "@outputs('Compose_-_Parse_Response')?['OfferAPIResponse']",
+                    "@null"
+                  ]
+                }
+              }
+            ]
+          },
+          "actions": {
+            "Select_1": {
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('Compose_-_Parse_Response')?['OfferAPIResponse']",
+                "select": {
+                  "OfferID": "@item()?['OfferID']",
+                  "FreightAmount": "@item()?['AirFreightRate']?['RateInfo']?[0]?['FreightAmount']",
+                  "TotalOCDC": "@item()?['AirFreightRate']?['RateInfo']?[0]?['TotalOCDC']",
+                  "FlightNumber": "@item()?['Segments']?[0]?['FlightNumber']",
+                  "LatestAcceptanceTime": "@item()?['LatestAcceptanceTime']",
+                  "FlightDate": "@item()?['Segments']?[0]?['FlightDate']",
+                  "Departure": "@item()?['Segments']?[0]?['Departure']"
+                }
+              }
+            },
+            "Respond_to_the_agent_1": {
+              "type": "Response",
+              "kind": "Skills",
+              "inputs": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "title": "Result",
+                      "description": "",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    },
+                    "status_code": {
+                      "title": "Status_code",
+                      "description": "",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    }
+                  },
+                  "additionalProperties": {}
+                },
+                "statusCode": 200,
+                "body": {
+                  "result": "@{body('Select_1')}",
+                  "status_code": "Success"
+                }
+              },
+              "runAfter": {
+                "Select_1": [
+                  "Succeeded"
+                ]
+              }
+            }
+          },
+          "else": {
+            "actions": {
+              "Compose_-_Extract_Error": {
+                "type": "Compose",
+                "inputs": "@outputs('Compose_-_Parse_Response')?['Response'][0]['ResponseMessage']"
+              },
+              "Respond_to_the_agent_2": {
+                "type": "Response",
+                "kind": "Skills",
+                "inputs": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "result": {
+                        "title": "Result",
+                        "description": "",
+                        "type": "string",
+                        "x-ms-content-hint": "TEXT",
+                        "x-ms-dynamically-added": true
+                      },
+                      "status_code": {
+                        "title": "Status_code",
+                        "description": "",
+                        "type": "string",
+                        "x-ms-content-hint": "TEXT",
+                        "x-ms-dynamically-added": true
+                      }
+                    },
+                    "additionalProperties": {}
+                  },
+                  "statusCode": 200,
+                  "body": {
+                    "result": "@{outputs('Compose_-_Extract_Error')}",
+                    "status_code": "Error"
+                  }
+                },
+                "runAfter": {
+                  "Compose_-_Extract_Error": [
+                    "Succeeded"
+                  ]
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Compose_-_Parse_Response": [
+              "Succeeded"
+            ]
+          }
+        }
+      },
+      "outputs": {},
+      "description": "When an agent calls the flow and send back a response."
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

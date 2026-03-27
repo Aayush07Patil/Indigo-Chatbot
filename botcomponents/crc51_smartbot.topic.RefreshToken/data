@@ -1,0 +1,141 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: SkipNeedRefresh
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_mxUMj8
+      conditions:
+        - id: conditionItem_jQ9uXe
+          condition: =Topic.SkipNeedRefresh = true
+          actions:
+            - kind: GotoAction
+              id: 4xYUYn
+              actionId: invokeFlowAction_mvui4B
+
+    - kind: SetVariable
+      id: setVariable_sqZnf7
+      variable: Topic.NeedRefresh
+      value: =Or(IsBlank(Global.latestUpdate), (Int((Now() - Date(2024,1,1)) * 1440) - Value(Global.latestUpdate)) >= 2)
+
+    - kind: ConditionGroup
+      id: conditionGroup_uLk5qH
+      conditions:
+        - id: conditionItem_CmdcxU
+          condition: =Topic.NeedRefresh = true
+          actions:
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_mvui4B
+              input:
+                binding:
+                  number: =Global.DeviceId
+                  text: =Global.ClientUID
+                  text_1: =Global.ClientKey
+                  text_2: =Global.AppId
+
+              output:
+                binding:
+                  status: Topic.Status
+
+              flowId: 741f77fa-a246-9d98-244b-c0edfc7ce2d5
+
+            - kind: ConditionGroup
+              id: WSonev
+              conditions:
+                - id: IXCZQY
+                  condition: =!IsBlank(Topic.Status) && !IsError(Topic.Status)
+                  actions:
+                    - kind: SetVariable
+                      id: NZ8Oeq
+                      variable: Global.TokenNumber
+                      value: =Text(First(ParseJSON(Mid(Topic.Status, Find("RESULT_START:", Topic.Status) + 13, Find(":RESULT_END", Topic.Status) - Find("RESULT_START:", Topic.Status) - 13)).Table).TokenNumber)
+
+            - kind: InvokeFlowAction
+              id: X1HE9G
+              input:
+                binding:
+                  text: =Global.username
+                  text_1: =Global.password
+                  text_2: =Global.Station
+                  text_3: =Global.TokenNumber
+                  text_4: =Global.AppId
+
+              output:
+                binding:
+                  output: Topic.Output
+
+              flowId: 43187c3c-4e83-f011-b4cc-6045bda590e0
+
+            - kind: ConditionGroup
+              id: xHOC92
+              conditions:
+                - id: NGBNVj
+                  condition: =!IsBlank(Topic.Output) && !IsError(Topic.Output)
+                  actions:
+                    - kind: SetVariable
+                      id: U48YNJ
+                      variable: Global.UserAgentCode
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).AgentCode)
+
+                    - kind: SetVariable
+                      id: C96aDk
+                      variable: Global.SessionID
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).SessionID)
+
+                    - kind: SetVariable
+                      id: setVariable_pHILjl
+                      variable: Global.AgentRole
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).RoleType)
+
+                    - kind: SetVariable
+                      id: 7xApGN
+                      variable: Global.CleanResponse
+                      value: |-
+                        =Mid(
+                            Topic.Output,
+                            Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"),
+                            Find(":RESULT_END", Topic.Output) - 
+                            (Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"))
+                        )
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_asqlZ3
+                      conditions:
+                        - id: conditionItem_MgqODg
+                          condition: =CountRows(ParseJSON(Global.CleanResponse).Table1) = 0
+                          actions:
+                            - kind: SetVariable
+                              id: BuRDtH
+                              variable: Global.AgentTools
+                              value: =Blank()
+
+                      elseActions:
+                        - kind: SetVariable
+                          id: 1klfcq
+                          variable: Global.AgentTools
+                          value: |-
+                            =ForAll(
+                                ParseJSON(Global.CleanResponse).Table1,
+                                {
+                                    tool_id: Text(ThisRecord.menu_name),
+                                    DisplayName: Text(ThisRecord.menu_name)
+                                }
+                            )
+
+                    - kind: SetVariable
+                      id: 9K2Aal
+                      variable: Global.latestUpdate
+                      value: =Text(Int((Now() - Date(2024,1,1)) * 1440))
+
+inputType:
+  properties:
+    SkipNeedRefresh:
+      displayName: SkipNeedRefresh
+      type: Boolean
+
+outputType: {}

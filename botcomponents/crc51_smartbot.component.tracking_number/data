@@ -1,0 +1,4 @@
+kind: Variable
+name: tracking_number
+scope: Conversation
+isExternalInitializationAllowed: true

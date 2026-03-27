@@ -1,0 +1,6 @@
+kind: Variable
+name: DeviceID
+scope: Conversation
+isExternalInitializationAllowed: true
+initializationTimeoutInMilliseconds: 0
+aIVisibility: Hidden

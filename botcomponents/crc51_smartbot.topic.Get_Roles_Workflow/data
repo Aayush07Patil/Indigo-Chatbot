@@ -1,0 +1,112 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_A6WqVG
+      input:
+        binding:
+          text: =Global.username
+          text_1: =Global.password
+          text_2: =Global.Station
+          text_3: =Global.TokenNumber
+          text_4: =Global.AppId
+
+      output:
+        binding:
+          output: Topic.Output
+
+      flowId: 43187c3c-4e83-f011-b4cc-6045bda590e0
+
+    - kind: SendActivity
+      id: sendActivity_izYf0n
+      activity: "{Topic.Output}"
+
+    - kind: ConditionGroup
+      id: conditionGroup_u3UhvX
+      conditions:
+        - id: conditionItem_sw7Opp
+          condition: =!IsBlank(Topic.Output) && !IsError(Topic.Output)
+          actions:
+            - kind: SetVariable
+              id: setVariable_4N6vWY
+              variable: Global.CleanResponse
+              value: |-
+                =Mid(
+                    Topic.Output,
+                    Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"),
+                    Find(":RESULT_END", Topic.Output) - 
+                    (Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"))
+                )
+
+            - kind: SendActivity
+              id: sendActivity_7pf7IC
+              activity: "{Global.CleanResponse}"
+
+            - kind: SetVariable
+              id: setVariable_Mp8L2i
+              variable: Topic.Var4
+              value: |-
+                =ForAll(
+                    ParseJSON(Global.CleanResponse).Table1,
+                    {
+                        tool_id: Text(ThisRecord.menu_name),
+                        DisplayName: Text(ThisRecord.menu_name)
+                    }
+                )
+
+            - kind: SendActivity
+              id: sendActivity_YabRi9
+              activity: "{Topic.Var4}"
+
+            - kind: GotoAction
+              id: fF6RE7
+              actionId: question_9mtL0W
+
+            - kind: SetVariable
+              id: setVariable_PLniOb
+              variable: Global.ParsedData
+              value: =ParseJSON(Global.CleanResponse)
+
+            - kind: SendActivity
+              id: sendActivity_H96BEz
+              activity: "{Global.ParsedData}"
+
+            - kind: SetVariable
+              id: setVariable_TCD7cj
+              variable: Global.Menulist
+              value: =Table(Global.ParsedData.Table1)
+
+            - kind: SendActivity
+              id: sendActivity_VuLGxD
+              activity: "{Global.Menulist}"
+
+            - kind: SetVariable
+              id: setVariable_scXcVc
+              variable: Global.MenuTools
+              value: |-
+                =ForAll(
+                    Table(ParseJSON(Global.CleanResponse).Table1),
+                    {
+                        tool_id: Text(ThisRecord.Value.menu_name),
+                        DisplayName: Text(ThisRecord.Value.menu_name)
+                    }
+                )
+
+            - kind: SendActivity
+              id: sendActivity_bqbpjL
+              activity: "{Global.MenuTools}"
+
+            - kind: Question
+              id: question_9mtL0W
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var2
+              prompt: "Who are you to tell me "
+              entity: StringPrebuiltEntity
+
+inputType: {}
+outputType: {}

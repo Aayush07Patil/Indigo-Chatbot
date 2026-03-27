@@ -1,0 +1,9 @@
+<botcomponent schemaname="crc51_smartbot.component.is_session_log">
+  <componenttype>12</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

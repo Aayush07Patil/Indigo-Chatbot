@@ -1,0 +1,707 @@
+{
+  "properties": {
+    "connectionReferences": {},
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "e18115d2-d8e3-48fc-8a36-1150bc413592"
+          },
+          "type": "Request",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "tracking_number",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Please enter your input",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Return_value(s)_to_Power_Virtual_Agents": {
+          "runAfter": {
+            "Select": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "fdf33fb1-e422-4c5b-ba3a-54d195f544b4"
+          },
+          "type": "Response",
+          "kind": "VirtualAgent",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "prefix": "@{body('Select')?[0]['prefix']}",
+              "awb_number": "@{body('Select')?[0]['awb_number']}",
+              "delivery_date": "@{formatDateTime(parseDateTime(body('Select')?[0]['delivery_date']), 'MM/dd/yyyy')}",
+              "status": "@{body('Select')?[0]['status']}",
+              "milestone": "@{body('Select')?[0]['milestone']}",
+              "shipper_name": "@{body('Select')?[0]['shipper_name']}",
+              "consignee_name": "@{body('Select')?[0]['consignee_name']}",
+              "consignee_email": "@{body('Select')?[0]['consignee_email']}",
+              "last_event_date": "@{formatDateTime(parseDateTime(body('Select')?[0]['last_event_date']), 'MM/dd/yyyy')}",
+              "last_location": "@{body('Select')?[0]['last_location']}",
+              "tracking_description": "@{body('Select')?[0]['tracking_description']}",
+              "delay_in_days": "@{body('Select')?[0]['delay_in_days']}",
+              "is_valid": "@{body('Select')?[0]['is_valid']}",
+              "wth_date": "@{if(empty(body('Select')?[0]['wth_date']), '', formatDateTime(body('Select')?[0]['wth_date'], 'MM/dd/yyyy'))}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "prefix": {
+                  "title": "prefix",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "awb_number": {
+                  "title": "awb_number",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "delivery_date": {
+                  "title": "delivery_date",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "status": {
+                  "title": "status",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "milestone": {
+                  "title": "milestone",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "shipper_name": {
+                  "title": "shipper_name",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "consignee_name": {
+                  "title": "consignee_name",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "consignee_email": {
+                  "title": "consignee_email",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "last_event_date": {
+                  "title": "last_event_date",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "last_location": {
+                  "title": "last_location",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "tracking_description": {
+                  "title": "tracking_description",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                },
+                "delay_in_days": {
+                  "title": "delay_in_days",
+                  "x-ms-dynamically-added": true,
+                  "type": "number"
+                },
+                "is_valid": {
+                  "title": "is_valid",
+                  "x-ms-dynamically-added": true,
+                  "type": "number"
+                },
+                "wth_date": {
+                  "title": "wth_date",
+                  "x-ms-dynamically-added": true,
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "GetTrackingDetails": {
+          "runAfter": {
+            "ParseShipmentDetails": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "d2fa3db6-2c63-4527-bd1a-14a614b1a188"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://ihub.smartkargo.com/ihub-prod-mt-api-function/tracking/many?keys=@{triggerBody()['text']}&type=Mixed&language=en",
+            "headers": {
+              "code": "8b71982f16cc43849605ecefde36b83c"
+            }
+          }
+        },
+        "GetShipmentDetails": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "a6a9f8b4-2431-4562-9cd4-b57887d13426"
+          },
+          "type": "Http",
+          "inputs": {
+            "method": "GET",
+            "uri": "https://ihub.smartkargo.com/ihub-prod-mt-api-function/shipment/detail?prefix=@{substring(triggerBody()['text'],0,3)}&airwaybill=@{substring(triggerBody()['text'],3,8)}",
+            "headers": {
+              "code": "8b71982f16cc43849605ecefde36b83c"
+            }
+          }
+        },
+        "ParseShipmentDetails": {
+          "runAfter": {
+            "GetShipmentDetails": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "9788e621-9014-49c3-995e-210fc24468e8"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('GetShipmentDetails')",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "airWaybill": {
+                    "type": "string"
+                  },
+                  "estimatedDeliveryDate": {
+                    "type": "string"
+                  },
+                  "commodityType": {
+                    "type": "string"
+                  },
+                  "serviceType": {
+                    "type": "string"
+                  },
+                  "origin": {},
+                  "destination": {},
+                  "packageDescription": {},
+                  "expectedSLAInHours": {},
+                  "status": {
+                    "type": "string"
+                  },
+                  "lastMilestone": {
+                    "type": "string"
+                  },
+                  "createdOn": {
+                    "type": "string"
+                  },
+                  "participants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "primaryId": {},
+                        "additionalId": {},
+                        "account": {},
+                        "name": {
+                          "type": "string"
+                        },
+                        "postCode": {},
+                        "street": {},
+                        "street2": {},
+                        "city": {
+                          "type": "string"
+                        },
+                        "countryId": {
+                          "type": "string"
+                        },
+                        "phoneNumber": {},
+                        "email": {},
+                        "state": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ParseTrackingDetails": {
+          "runAfter": {
+            "GetTrackingDetails": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "39819a09-4e61-4af9-a1c2-aaef712dcd77"
+          },
+          "type": "ParseJson",
+          "inputs": {
+            "content": "@body('GetTrackingDetails')",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "headerReference": {
+                    "type": "string"
+                  },
+                  "packageReference": {
+                    "type": "string"
+                  },
+                  "pieceReference": {
+                    "type": "string"
+                  },
+                  "eventDate": {
+                    "type": "string"
+                  },
+                  "flightNumber": {
+                    "type": "string"
+                  },
+                  "flightDate": {
+                    "type": "string"
+                  },
+                  "eventLocation": {
+                    "type": "string"
+                  },
+                  "flightSegmentOrigin": {},
+                  "flightSegmentDestination": {},
+                  "pieces": {},
+                  "weight": {},
+                  "description": {},
+                  "referenceAirWaybill": {},
+                  "estimatedDeliveryDate": {},
+                  "prefix": {
+                    "type": "string"
+                  },
+                  "airWaybill": {
+                    "type": "string"
+                  },
+                  "eventType": {
+                    "type": "string"
+                  },
+                  "subEventType": {}
+                }
+              }
+            }
+          }
+        },
+        "FilterTrackingDetails": {
+          "runAfter": {
+            "ParseTrackingDetails": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "cd5f15fa-7290-42aa-a34f-74da0b70c892"
+          },
+          "type": "Compose",
+          "inputs": [
+            "@first(body('ParseTrackingDetails'))"
+          ]
+        },
+        "Select": {
+          "runAfter": {
+            "Compose": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "6a678eae-a3cc-4d6f-8f9b-70fced461ac6"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Compose')",
+            "select": {
+              "is_valid": "@item()?['is_valid']",
+              "prefix": "@item()?['prefix']",
+              "awb_number": "@item()?['awb_number']",
+              "delivery_date": "@item()?['delivery_date']",
+              "status": "@item()?['status']",
+              "milestone": "@item()?['milestone']",
+              "shipper_name": "@item()?['shipper_name']",
+              "consignee_name": "@item()?['consignee_name']",
+              "consignee_email": "@item()?['consignee_email']",
+              "last_event_date": "@item()?['last_event_date']",
+              "last_location": "@replace(item()?['last_location'], 'Airport', '')",
+              "tracking_description": "@item()?['tracking_description']",
+              "delay_in_days": "@item()?['delay_in_days']",
+              "wth_date": "@item()?['wth_date']"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "ParseGetLatestLocationRequest": {
+              "runAfter": {
+                "SubstringLatestLocationReq": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "7cf6f2bd-adba-4a7a-803b-47ae322328db"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@outputs('SubstringLatestLocationReq')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Table": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "AirportName": {
+                            "type": "string"
+                          },
+                          "Address": {
+                            "type": "string"
+                          },
+                          "CountryName": {
+                            "type": "string"
+                          },
+                          "PhoneNo": {
+                            "type": "string"
+                          },
+                          "Email": {
+                            "type": "string"
+                          },
+                          "FaxNo": {
+                            "type": "string"
+                          },
+                          "AdditionalInfo": {
+                            "type": "string"
+                          },
+                          "CityCode": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "AirportName",
+                          "Address",
+                          "CountryName",
+                          "PhoneNo",
+                          "Email",
+                          "FaxNo",
+                          "AdditionalInfo",
+                          "CityCode"
+                        ]
+                      }
+                    },
+                    "Table1": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "ErrorCode": {
+                            "type": "integer"
+                          },
+                          "ErrorDesc": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ErrorCode",
+                          "ErrorDesc"
+                        ]
+                      }
+                    },
+                    "Table2": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Parameter": {
+                            "type": "string"
+                          },
+                          "Value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "Parameter",
+                          "Value"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "ReturnAirportInfo": {
+              "runAfter": {
+                "ParseGetLatestLocationRequest": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b8267d38-df6c-4df5-96f6-76e8132677be"
+              },
+              "type": "Compose",
+              "inputs": "@body('ParseGetLatestLocationRequest')['Table']?[0]"
+            },
+            "ValidMap": {
+              "runAfter": {
+                "ReturnAirportInfo": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "3c8697e2-ac1e-41b1-a03b-ed0fd4b3f4de"
+              },
+              "type": "Select",
+              "inputs": {
+                "from": "@outputs('FilterTrackingDetails')",
+                "select": {
+                  "is_valid": "1",
+                  "prefix": "@body('ParseShipmentDetails')?[0]['prefix']",
+                  "awb_number": "@body('ParseShipmentDetails')?[0]['airWaybill']",
+                  "delivery_date": "@body('ParseShipmentDetails')?[0]['estimatedDeliveryDate']",
+                  "status": "@body('ParseShipmentDetails')?[0]['status']",
+                  "milestone": "@item()?['eventType']",
+                  "shipper_name": "@body('ParseShipmentDetails')?[0]['participants']?[0]['name']",
+                  "consignee_name": "@body('ParseShipmentDetails')?[0]['participants']?[1]['name']",
+                  "consignee_email": "@body('ParseShipmentDetails')?[0]['participants']?[1]['email']",
+                  "last_event_date": "@item()?['eventDate']",
+                  "last_location": "@outputs('ReturnAirportInfo')?['CityCode']",
+                  "tracking_description": "@item()?['description']",
+                  "delay_in_days": "@div(sub(ticks(utcNow()),ticks(item()?['estimatedDeliveryDate'])),864000000000)",
+                  "wth_date": "@if(empty(body('SelectWTH')?[0]), '',body('SelectWTH')?[0]['wth_date'])"
+                }
+              }
+            },
+            "Substring": {
+              "runAfter": {
+                "GenerateTokenRequest": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "f2739800-73a7-45f8-a1e9-dd39426a44a7"
+              },
+              "type": "Compose",
+              "inputs": "@substring(body('GenerateTokenRequest'), add(indexOf(body('GenerateTokenRequest'), 'RESULT_START:'), 13), sub(indexOf(body('GenerateTokenRequest'), ':RESULT_END'), add(indexOf(body('GenerateTokenRequest'), 'RESULT_START:'), 13)))"
+            },
+            "GenerateTokenRequest": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "70d5891b-c832-46fa-a9ad-3a6c153fbe40"
+              },
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "https://k2d-prod-mt-api-appservice.azurewebsites.net/SKMobilityWS.asmx?op=GenerateToken",
+                "headers": {
+                  "Content-Type": "text/xml; charset=utf-8"
+                },
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <GenerateToken xmlns=\"http://tempuri.org/\">\n      <ClientUID>A2699DC9-4AA4-4529-BE5C-747166B542D9</ClientUID>\n      <ClientKey>200316E7-D8BD-450B-8AD6-2B18FE1EC5C7</ClientKey>\n      <AppID>LGA</AppID>\n      <DeviceID>POWERAUTOMATE</DeviceID>\n    </GenerateToken>\n  </soap:Body>\n</soap:Envelope>"
+              }
+            },
+            "GetLatestLocation": {
+              "runAfter": {
+                "ParseGenerateTokenJSON": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "fc86bc50-7c36-441a-9223-2d958737dd36"
+              },
+              "type": "Http",
+              "inputs": {
+                "method": "POST",
+                "uri": "https://k2d-prod-mt-api-appservice.azurewebsites.net/SKMobilityWS.asmx?op=GetContactInfo",
+                "headers": {
+                  "Content-Type": "text/xml; charset=utf-8"
+                },
+                "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <GetContactInfo xmlns=\"http://tempuri.org/\">\n      <loginName>Guest</loginName>\n      <sessionId>Guest</sessionId>\n      <airportCode>@{outputs('FilterTrackingDetails')[0]['eventLocation']}</airportCode>\n      <TokenNumber>@{body('ParseGenerateTokenJSON')?['Table']?[0]['TokenNumber']}</TokenNumber>\n    </GetContactInfo>\n  </soap:Body>\n</soap:Envelope>"
+              }
+            },
+            "SubstringLatestLocationReq": {
+              "runAfter": {
+                "GetLatestLocation": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "360a9470-8003-4496-bfe9-ea980e59f29f"
+              },
+              "type": "Compose",
+              "inputs": "@substring(body('GetLatestLocation'), add(indexOf(body('GetLatestLocation'), 'RESULT_START:'), 13), sub(indexOf(body('GetLatestLocation'), ':RESULT_END'), add(indexOf(body('GetLatestLocation'), 'RESULT_START:'), 13)))"
+            },
+            "ParseGenerateTokenJSON": {
+              "runAfter": {
+                "Substring": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "dee30cd0-7237-4218-bf5d-bf86ad4b6d30"
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@outputs('Substring')",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "Table": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "TokenNumber": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "TokenNumber"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "ValidateTrackingDetails": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "NotValidMap": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "6fa35e49-2f74-4a04-9323-a59b40ddadee"
+                },
+                "type": "Select",
+                "inputs": {
+                  "from": "@outputs('FilterTrackingDetails')",
+                  "select": {
+                    "is_valid": "0",
+                    "prefix": "",
+                    "awb_number": "",
+                    "delivery_date": "@utcNow()",
+                    "status": "",
+                    "milestone": "",
+                    "shipper_name": "",
+                    "consignee_name": "",
+                    "consignee_email": "",
+                    "last_event_date": "@utcNow()",
+                    "last_location": "",
+                    "tracking_description": "",
+                    "delay_in_days": "0",
+                    "wth_date": ""
+                  }
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@int(body('ValidateTrackingDetails')?[0]['is_valid'])",
+              1
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "775da3e1-9281-455e-bef5-4e8e4b740da8"
+          },
+          "type": "If"
+        },
+        "ValidateTrackingDetails": {
+          "runAfter": {
+            "SelectWTH": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "40b3a6ed-5599-4810-b435-359c8043324b"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('FilterTrackingDetails')",
+            "select": {
+              "is_valid": "@if(empty(body('ParseShipmentDetails')?[0]), 0, 1)"
+            }
+          }
+        },
+        "Compose": {
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "26e122a3-72cf-465a-aaeb-ec67ad225101"
+          },
+          "type": "Compose",
+          "inputs": "@if(equals(body('ValidateTrackingDetails')?[0]['is_valid'], 0), body('NotValidMap'), body('ValidMap'))"
+        },
+        "FindWTHTracking": {
+          "runAfter": {
+            "FilterTrackingDetails": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "ce9657e7-9483-48f1-9a5f-738a9eaf38cf"
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@body('ParseTrackingDetails')",
+            "where": "@equals(item()?['eventType'], 'WTH')"
+          }
+        },
+        "SelectWTH": {
+          "runAfter": {
+            "FindWTHTracking": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "142d26a2-f82e-4135-840b-3f38aa459466"
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@body('FindWTHTracking')",
+            "select": {
+              "wth_date": "@item()?['eventDate']"
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": "c9cd2c4e691a4646adc8aa592c88489b"
+  },
+  "schemaVersion": "1.0.0.0"
+}

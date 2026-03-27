@@ -1,0 +1,91 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: CollectUserinformation
+
+  actions:
+    - kind: ConditionGroup
+      id: D1CiF0
+      conditions:
+        - id: VCGSOz
+          condition: =Global.is_session_log <= 0
+          actions:
+            - kind: InvokeFlowAction
+              id: VaWOv8
+              input:
+                binding:
+                  text: =System.Conversation.Id
+
+              output:
+                binding:
+                  is_session_log: Global.is_session_log
+
+              flowId: 2586765a-642a-ee11-bdf4-002248d5d9d5
+
+    - kind: Question
+      id: question_iJ7YEw
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: Topic.acceptance
+      prompt: It will be great if you could provide us with some information about yourself, so we can assist you further. Is it ok if we keep your email address on file to get back to you ?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: Yes
+              displayName: Yes
+
+            - id: No
+              displayName: No
+
+    - kind: ConditionGroup
+      id: conditionGroup_IQZUQ1
+      conditions:
+        - id: conditionItem_FMcPow
+          condition: =Topic.acceptance = 'crc51_smartbot.topic.CollectUserinformation.main.question_iJ7YEw'.Yes
+          actions:
+            - kind: Question
+              id: question_1IlUUz
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Global.email
+              prompt: "Great, thanks! Please provide your email address below:"
+              entity: EmailPrebuiltEntity
+
+            - kind: SendActivity
+              id: sendActivity_wGSufF
+              activity: Thanks for providing your email. It will help me get back to you as soon as possible with answers related to your queries.
+
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_PVBJB8
+              input:
+                binding:
+                  text: =Global.email
+
+              output:
+                binding:
+                  outputflow: Topic.OUTPUTFLOW
+
+              flowId: 7227936d-5213-ee11-9cbd-002248d5d9d5
+
+        - id: conditionItem_aDCvgf
+          condition: =Topic.acceptance = 'crc51_smartbot.topic.CollectUserinformation.main.question_iJ7YEw'.No
+
+    - kind: BeginDialog
+      id: ZubA3P
+      dialog: crc51_smartbot.topic.Goodbye
+
+outputType:
+  properties:
+    acceptance:
+      displayName: acceptance
+      type:
+        kind: EmbeddedOptionSet
+        dialogSchemaName: crc51_smartbot.topic.CollectUserinformation
+        triggerId: main
+        actionId: question_iJ7YEw

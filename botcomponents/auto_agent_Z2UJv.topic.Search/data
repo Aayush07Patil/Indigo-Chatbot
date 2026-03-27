@@ -1,0 +1,183 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Receivevaluesfromcallingagents
+    shouldPromptUser: false
+    inputSettings:
+      repeatCount: 0
+
+beginDialog:
+  kind: OnUnknownIntent
+  id: main
+  priority: -1
+  actions:
+    - kind: SearchAndSummarizeContent
+      id: search-content
+      latencyMessageSettings:
+        allowLatencyMessage: true
+        latencyMessage: Let me check
+
+      autoSend: false
+      variable: Topic.Answer
+      userInput: =Topic.Receivevaluesfromcallingagents
+      additionalInstructions:
+      webBrowsing: false
+      fileSearchDataSource:
+        searchFilesMode:
+          kind: SearchSpecificFiles
+          files:
+            - auto_agent_Z2UJv.file.Indigo_Booking__Operations_v1.0.html_SlN
+
+      knowledgeSources:
+        kind: SearchSpecificKnowledgeSources
+
+      responseCaptureType: FullResponse
+
+    - kind: SetVariable
+      id: setVariable_4wnkyW
+      variable: Topic.CitationJson
+      value: =JSON(Topic.Answer.Text.CitationSources)
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_ubUinD
+      input:
+        binding:
+          test: =Topic.CitationJson
+
+      output:
+        binding:
+          predictionOutput: Topic.ImageNumberRecord
+
+      aIModelId: 2fdef2bc-6163-447c-a5a3-584ea79250cb
+
+    - kind: SetVariable
+      id: setVariable_yVDBUO
+      variable: Topic.ImageNumberRecordJson
+      value: =JSON(Topic.ImageNumberRecord)
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_BPgMmk
+      input:
+        binding:
+          Citations: =Topic.CitationJson
+          Generated_20Answer: =Topic.Answer.Text.Content
+          imagenumbers: =Topic.ImageNumberRecordJson
+
+      output:
+        binding:
+          predictionOutput: Topic.Var3
+
+      aIModelId: 2ad1371e-0e2f-47fe-bc5b-d0b407fc6781
+
+    - kind: SetVariable
+      id: setVariable_XeJljl
+      variable: Topic.FinalMessage
+      value: =""
+
+    - kind: Foreach
+      id: foreach_yLqg1s
+      items: =Topic.Var3.structuredOutput.content
+      value: init:Topic.LoopValue3
+      index: init:Topic.LoopIndex3
+      actions:
+        - kind: ConditionGroup
+          id: conditionGroup_rghQjS
+          conditions:
+            - id: conditionItem_LhCOHK
+              condition: =IsBlank(Topic.LoopValue3.url)
+              actions:
+                - kind: SetVariable
+                  id: setVariable_kR9opc
+                  variable: Topic.FinalMessage
+                  value: =Topic.FinalMessage & Topic.LoopValue3.text & Char(10) & Char(10)
+
+          elseActions:
+            - kind: SetVariable
+              id: zDiLId
+              variable: Topic.FinalMessage
+              value: =Topic.FinalMessage & Topic.LoopValue3.text & "![image](" & Topic.LoopValue3.url & ")" & Char(10) & Char(10)
+
+    - kind: SendActivity
+      id: sendActivity_HzCJtz
+      activity: "{Topic.FinalMessage}"
+
+    - kind: SetVariable
+      id: setVariable_sId8Ta
+      variable: Topic.CardBody
+      value: =""
+
+    - kind: Foreach
+      id: foreach_3nwYVF
+      items: =Topic.Var3.structuredOutput.content
+      value: init:Topic.LoopValue1
+      index: init:Topic.LoopIndex1
+      actions:
+        - kind: ConditionGroup
+          id: conditionGroup_eBYE0X
+          conditions:
+            - id: conditionItem_Gwb4FV
+              condition: =IsBlank(Topic.LoopValue1.url)
+              actions:
+                - kind: SetVariable
+                  id: setVariable_s3nWco
+                  variable: Topic.CardBody
+                  value: =Concatenate(Topic.CardBody, "{""type"":""TextBlock"",""text"":""", Topic.LoopValue1.text, """,""wrap"":true,""size"":""Medium""},")
+
+          elseActions:
+            - kind: SetVariable
+              id: LHkUDL
+              variable: Topic.CardBody
+              value: =Concatenate(Topic.CardBody, "{""type"":""TextBlock"",""text"":""", Substitute(Substitute(Topic.LoopValue1.text, """", "\"""), Char(10), "\n"), """,""wrap"":true,""size"":""Medium""},{""type"":""Image"",""url"":""", Topic.LoopValue1.url, """,""size"":""Stretch""},")
+
+    - kind: SetVariable
+      id: setVariable_qfx31k
+      variable: Topic.CleanBody
+      value: =Left(Topic.CardBody, Len(Topic.CardBody) - 1)
+
+    - kind: GotoAction
+      id: a5NOdR
+      actionId: setVariable_tSa7Os
+
+    - kind: SendActivity
+      id: sendActivity_zpUIt1
+      activity:
+        text:
+          - 
+        attachments:
+          - kind: AdaptiveCardTemplate
+            cardContent: ="{""type"":""AdaptiveCard"",""version"":""1.3"",""body"":[" & Substitute(Substitute(Topic.CleanBody, Char(10), "\n"), Char(13), "") & "]}"
+
+    - kind: SetVariable
+      id: setVariable_tSa7Os
+      variable: Topic.Var1
+      value: test
+
+    - kind: ConditionGroup
+      id: has-answer-conditions
+      conditions:
+        - id: has-answer
+          condition: =!IsBlank(Topic.Answer)
+          actions:
+            - kind: EndDialog
+              id: end-topic
+              clearTopicQueue: true
+
+inputType:
+  properties:
+    CardBody:
+      displayName: CardBody
+      type: String
+
+    FinalMessage:
+      displayName: FinalMessage
+      type: String
+
+    Receivevaluesfromcallingagents:
+      displayName: Receivevaluesfromcallingagents
+      type: String
+
+outputType:
+  properties:
+    FinalMessage:
+      displayName: FinalMessage
+      type: String

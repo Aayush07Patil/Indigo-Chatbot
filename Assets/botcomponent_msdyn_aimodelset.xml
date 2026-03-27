@@ -1,0 +1,74 @@
+<botcomponent_msdyn_aimodelset>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="auto_agent_Z2UJv.topic.Search" msdyn_aimodelid.msdyn_aimodelid="2ad1371e-0e2f-47fe-bc5b-d0b407fc6781">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="auto_agent_Z2UJv.topic.Search" msdyn_aimodelid.msdyn_aimodelid="2fdef2bc-6163-447c-a5a3-584ea79250cb">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Complete_Intent_Detction_Workflow" msdyn_aimodelid.msdyn_aimodelid="7d4f5f5b-8a22-4221-9ca5-90cf884dbd1e">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" msdyn_aimodelid.msdyn_aimodelid="0d48f204-2926-4e64-8931-f62bcd46d776">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" msdyn_aimodelid.msdyn_aimodelid="46761c16-33f8-44de-b1ed-4824c9e119e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" msdyn_aimodelid.msdyn_aimodelid="4adafea9-929d-4568-b2e4-ac8446070aaf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" msdyn_aimodelid.msdyn_aimodelid="9083c7c4-c48a-4848-af40-6588bfdd8a3c">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Get_Flights_API_Workflow" msdyn_aimodelid.msdyn_aimodelid="fbcc4774-1376-4a63-a09a-f7d6e33ac47e">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="0d48f204-2926-4e64-8931-f62bcd46d776">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="46761c16-33f8-44de-b1ed-4824c9e119e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="49df53fb-f7fb-40da-abb0-73dfaf0c2a2e">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="4adafea9-929d-4568-b2e4-ac8446070aaf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="6c4a37f5-2f6a-45c8-ba61-2067eb912b34">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="758884cc-5991-40d4-9278-51a423303637">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="7b240b26-29e1-45a8-b932-69e747c6ca49">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="906145b7-c268-4386-81d6-5acd25950f6a">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quick_Bookings_API" msdyn_aimodelid.msdyn_aimodelid="e6b5d6f4-e518-4ae6-8ffd-fb271e5a5872">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quotes_API_Workdlow" msdyn_aimodelid.msdyn_aimodelid="46761c16-33f8-44de-b1ed-4824c9e119e0">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quotes_API_Workdlow" msdyn_aimodelid.msdyn_aimodelid="4adafea9-929d-4568-b2e4-ac8446070aaf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Quotes_API_Workdlow" msdyn_aimodelid.msdyn_aimodelid="a5bf59e8-b95d-42d0-8ae4-d7ad8d450bc2">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Test_Get_flights" msdyn_aimodelid.msdyn_aimodelid="abbce4f2-b032-4370-9c34-32483fa5b9b4">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Track-AWB_API_Call" msdyn_aimodelid.msdyn_aimodelid="56b8c0c5-0cc2-445b-a740-685620093271">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Track-AWB_API_Call" msdyn_aimodelid.msdyn_aimodelid="68a6160a-8c74-4a40-8876-21ab3846a15e">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+  <botcomponent_msdyn_aimodel botcomponentid.schemaname="crc51_smartbot.topic.Track-AWB_API_Call" msdyn_aimodelid.msdyn_aimodelid="b4375853-8a12-4bee-a14f-c5796b301a90">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_msdyn_aimodel>
+</botcomponent_msdyn_aimodelset>

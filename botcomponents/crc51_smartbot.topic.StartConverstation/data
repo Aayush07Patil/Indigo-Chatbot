@@ -1,0 +1,19 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Start Trigger
+    triggerQueries:
+      - /start
+      - hello
+      - hi
+      - start
+
+  actions:
+    - kind: BeginDialog
+      id: XygxpO
+      dialog: crc51_smartbot.topic.ConversationStart
+
+inputType: {}
+outputType: {}

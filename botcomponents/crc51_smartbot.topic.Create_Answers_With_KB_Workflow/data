@@ -1,0 +1,73 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: ConditionGroup
+      id: conditionGroup_8VS7eF
+      conditions:
+        - id: conditionItem_2Gkngb
+          condition: =Global.AgentRole = "AGTEXEC" || Global.AgentRole = "AGTMGR"
+          actions:
+            - kind: SearchAndSummarizeContent
+              id: xCD8px
+              latencyMessageSettings:
+                allowLatencyMessage: true
+                latencyMessage: generating answer...
+
+              autoSend: false
+              variable: Topic.KnowledgeBaseResponse
+              userInput: =System.LastMessage.Text
+              additionalInstructions: Summarize the response in no more than 320 characters. Use pointer where ever possible. Avoid Long passages
+              fileSearchDataSource:
+                searchFilesMode:
+                  kind: SearchSpecificFiles
+                  files:
+                    - crc51_smartbot.file.CargoProcedure.pdf_vbi
+                    - crc51_smartbot.file.CGO.OPMIssue09rev.2.pdf_2WL
+
+              knowledgeSources:
+                kind: SearchSpecificKnowledgeSources
+
+            - kind: ConditionGroup
+              id: 4j9o2M
+              conditions:
+                - id: conditionItem_SH6t21
+                  condition: =!IsBlank(Topic.KnowledgeBaseResponse)
+                  actions:
+                    - kind: SendActivity
+                      id: IZR5Qh
+                      activity: |-
+                        {TrimEnds(
+                            Substitute(
+                                Substitute(
+                                    Substitute(
+                                        Substitute(
+                                            Substitute(
+                                                Substitute(
+                                                    Substitute(Topic.KnowledgeBaseResponse, "cite:1 ""Citation-1""", ""),
+                                                "cite:2 ""Citation-2""", ""),
+                                            "[1]", ""),
+                                        "[2]", ""),
+                                    "cite:3 ""Citation-3""", ""),
+                                "[3]", ""),
+                            Char(10) & ":", "")
+                        )}
+
+                    - kind: BeginDialog
+                      id: aElILW
+                      dialog: crc51_smartbot.topic.EndofConversation
+
+              elseActions:
+                - kind: BeginDialog
+                  id: 1Kx4Pg
+                  dialog: crc51_smartbot.topic.Quick-Help-Bot-Connection
+
+      elseActions:
+        - kind: BeginDialog
+          id: bDBFzS
+          dialog: crc51_smartbot.topic.Quick-Help-Bot-Connection
+
+inputType: {}
+outputType: {}

@@ -1,0 +1,12 @@
+<botcomponent schemaname="crc51_smartbot.file.Indigo_Booking__Operations_v1.0.html_i7y">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in Indigo_Booking_&amp;_Operations_v1.0.html</description>
+  <filedata mimetype="text/html">Indigo_Booking_%26_Operations_v1.0.html</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>Indigo_Booking_&amp;_Operations_v1.0.html</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

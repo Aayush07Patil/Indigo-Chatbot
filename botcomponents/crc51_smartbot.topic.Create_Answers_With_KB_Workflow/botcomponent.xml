@@ -1,0 +1,10 @@
+<botcomponent schemaname="crc51_smartbot.topic.Create_Answers_With_KB_Workflow">
+  <componenttype>9</componenttype>
+  <iscustomizable>0</iscustomizable>
+  <name>Create_Answers_With_KB_Workflow</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

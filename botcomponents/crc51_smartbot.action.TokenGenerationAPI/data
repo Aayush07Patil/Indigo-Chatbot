@@ -1,0 +1,10 @@
+kind: TaskDialog
+outputs:
+  - propertyName: status
+
+action:
+  kind: InvokeFlowTaskAction
+  flowId: 741f77fa-a246-9d98-244b-c0edfc7ce2d5
+
+outputMode: All
+triggerCondition: false

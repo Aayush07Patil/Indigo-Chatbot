@@ -1,0 +1,6 @@
+kind: Variable
+name: AppID
+scope: Conversation
+isExternalInitializationAllowed: true
+initializationTimeoutInMilliseconds: 0
+aIVisibility: Hidden

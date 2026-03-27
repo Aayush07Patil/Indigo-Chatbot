@@ -1,0 +1,12 @@
+<botcomponent schemaname="crc51_smartbot.file.CargoProcedure.pdf_vbi">
+  <componenttype>14</componenttype>
+  <description>This knowledge source searches information contained in Cargo Procedure.pdf</description>
+  <filedata mimetype="application/pdf">Cargo%20Procedure.pdf</filedata>
+  <iscustomizable>0</iscustomizable>
+  <name>Cargo Procedure.pdf</name>
+  <parentbotid>
+    <schemaname>crc51_smartbot</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

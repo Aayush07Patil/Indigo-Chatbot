@@ -1,0 +1,1552 @@
+kind: AdaptiveDialog
+inputs:
+  - kind: AutomaticTaskInput
+    propertyName: Source_Quotes_Flow
+    description: Source for Request_quote_Workflow
+    shouldPromptUser: false
+    inputSettings:
+      repeatCount: 0
+      defaultValue: Request_Detection_Workflow
+
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: BeginDialog
+      id: m1T59g
+      input:
+        binding:
+          SkipNeedRefresh: true
+
+      dialog: crc51_smartbot.topic.RefreshToken
+
+    - kind: ConditionGroup
+      id: conditionGroup_4jFKuC
+      conditions:
+        - id: conditionItem_ywx2on
+          condition: =Topic.Source_Quotes_Flow = "Request_Detection_Workflow"
+          actions:
+            - kind: GotoAction
+              id: WnUf6b
+              actionId: setVariable_kRfrip
+
+            - kind: Question
+              id: Ht5fgO
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: Topic.Var1
+              prompt: Okay tell me the Origin, Destination, Date.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: 2QDg0n
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.Var1
+
+              output:
+                binding:
+                  predictionOutput: Topic.QuotesAPIDetails
+
+              aIModelId: a5bf59e8-b95d-42d0-8ae4-d7ad8d450bc2
+
+            - kind: SetVariable
+              id: setVariable_b4y89q
+              variable: Global.User_Origin_Request
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.departure_city
+
+            - kind: SetVariable
+              id: setVariable_Znx7uX
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: SetVariable
+              id: setVariable_LBTzLB
+              variable: Global.User_Destination_Request
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.destination_city
+
+            - kind: SetVariable
+              id: setVariable_GxBFLd
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: SetVariable
+              id: setVariable_KSOozb
+              variable: Global.UserRequestDateWithT
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.departure_date
+
+            - kind: SetVariable
+              id: setVariable_wKQIWf
+              variable: Global.UserRequestDayAfterDeparture
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.day_after_depature_date
+
+            - kind: SetVariable
+              id: setVariable_aYtvEY
+              variable: Global.User_Product_Type
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.ProductType
+
+            - kind: SetVariable
+              id: setVariable_v5zqLb
+              variable: Global.User_SHC_Code
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.Shc_code
+
+            - kind: SetVariable
+              id: setVariable_t37TMX
+              variable: Global.User_Commodity_Code
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.CommodityCode
+
+            - kind: SetVariable
+              id: setVariable_sod7xk
+              variable: Global.User_Prod_Description
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.ProdDesc
+
+            - kind: SetVariable
+              id: setVariable_lZyVmk
+              variable: Global.UserRequestTimeOfDay
+              value: =Topic.QuotesAPIDetails.structuredOutput.structuredOutput.Time_of_Day
+
+            - kind: SetVariable
+              id: setVariable_kRfrip
+              variable: Global.User_Origin_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_TMhxTp
+              variable: Global.User_Origin_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_d5Rjz6
+              variable: Global.User_Destination_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_Myt5jO
+              variable: Global.User_Destination_IATA_Request
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_z1rw3i
+              variable: Global.UserRequestDateWithT
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_oEMCJW
+              variable: Global.UserRequestDayAfterDeparture
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_6QGX1K
+              variable: Global.User_Product_Type
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_lvX7SE
+              variable: Global.User_SHC_Code
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_irmkP8
+              variable: Global.User_Commodity_Code
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_oANcjf
+              variable: Global.User_Prod_Description
+              value: NA
+
+            - kind: SetVariable
+              id: setVariable_tbdjef
+              variable: Global.UserRequestTimeOfDay
+              value: NA
+
+        - id: conditionItem_sfaofS
+          condition: =Topic.Source_Quotes_Flow = "Complete_Intent_Detection_Workflow"
+
+        - id: conditionItem_wUaFoZ
+          condition: =Topic.Source_Quotes_Flow = "Get_Flights_Workflow"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_VGFzSw
+              conditions:
+                - id: conditionItem_TlQEV7
+                  condition: =Global.UserRequestTimeOfDay = "NA"
+                  actions:
+                    - kind: SetVariable
+                      id: setVariable_I4lURE
+                      variable: Global.UserRequestTimeOfDay
+                      value: =Text("")
+
+            - kind: SetVariable
+              id: NteFGn
+              variable: Global.UserRequestDateWithT
+              value: =Global.User_Date_request
+
+            - kind: GotoAction
+              id: wUmjvC
+              actionId: sendActivity_WCpwHS
+
+            - kind: Question
+              id: question_cBhQ74
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var6
+              prompt: To confirm You are looking for quotes from {Global.User_Origin_IATA_Request} to {Global.User_Destination_IATA_Request} for {Global.User_Date_request} {Global.UserRequestTimeOfDay} right?
+              entity: BooleanPrebuiltEntity
+
+            - kind: ConditionGroup
+              id: conditionGroup_2fN7fa
+              conditions:
+                - id: conditionItem_OrYwze
+                  condition: =Topic.Var6 = true
+                  actions:
+                    - kind: SetVariable
+                      id: setVariable_pxholB
+                      variable: Global.UserRequestDateWithT
+                      value: =Text(DateValue(Global.User_Date_request), "yyyy-mm-dd") & "T00:00:00"
+
+                - id: conditionItem_7qN6xe
+                  condition: =Topic.Var6 = false
+                  actions:
+                    - kind: GotoAction
+                      id: j0owfd
+                      actionId: Ht5fgO
+
+                - id: conditionItem_XFTz5b
+                  condition: =IsBlank(Topic.Var6)
+                  actions:
+                    - kind: BeginDialog
+                      id: itw2z0
+                      dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+            - kind: Question
+              id: question_JU0uR6
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var7
+              prompt: |-
+                Okay do you want to give us
+                 Product Type and Commodity Code
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_EYdVEd
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.Var7
+
+              output:
+                binding:
+                  predictionOutput: Topic.Var8
+
+              aIModelId: a5bf59e8-b95d-42d0-8ae4-d7ad8d450bc2
+
+            - kind: SetVariable
+              id: setVariable_dPfPaN
+              variable: Global.User_Product_Type
+              value: =Topic.Var8.structuredOutput.structuredOutput.ProductType
+
+            - kind: SetVariable
+              id: setVariable_F1LuLP
+              variable: Global.User_Commodity_Code
+              value: =Topic.Var8.structuredOutput.structuredOutput.CommodityCode
+
+            - kind: SetVariable
+              id: setVariable_iei5CM
+              variable: Global.User_SHC_Code
+              value: =Topic.Var8.structuredOutput.structuredOutput.Shc_code
+
+            - kind: SetVariable
+              id: setVariable_oPfrVy
+              variable: Global.User_Prod_Description
+              value: =Topic.Var8.structuredOutput.structuredOutput.ProdDesc
+
+    - kind: SendActivity
+      id: sendActivity_WCpwHS
+      activity:
+
+    - kind: ConditionGroup
+      id: conditionGroup_a77QeO
+      conditions:
+        - id: conditionItem_XGzPOm
+          condition: =Global.User_Origin_IATA_Request = "NA" || IsBlank(Global.User_Origin_IATA_Request)
+          actions:
+            - kind: Question
+              id: question_vdPam3
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var2
+              prompt: Kindly specify the origin city or airport for the shipment.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_cviz1b
+              input:
+                binding:
+                  UserInput: =Topic.Var2
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetOriginAgain
+
+              aIModelId: 46761c16-33f8-44de-b1ed-4824c9e119e0
+
+            - kind: ConditionGroup
+              id: conditionGroup_Jy8xmI
+              conditions:
+                - id: conditionItem_dfMmiQ
+                  condition: =Topic.GetOriginAgain.structuredOutput.structuredOutput.departure_city_code = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_qavjML
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var2
+                      prompt: Sorry, I couldn’t identify the origin. Please provide the departure city or airport.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: ZOCTEf
+                      actionId: invokeAIBuilderModelAction_cviz1b
+
+            - kind: SetVariable
+              id: setVariable_RZEQcL
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.GetOriginAgain.structuredOutput.structuredOutput.departure_city_code
+
+            - kind: SetVariable
+              id: setVariable_05UKPm
+              variable: Global.User_Origin_Request
+              value: =Topic.GetOriginAgain.structuredOutput.structuredOutput.departure_city
+
+    - kind: ConditionGroup
+      id: conditionGroup_6P8nVb
+      conditions:
+        - id: conditionItem_4YYJr8
+          condition: =Global.User_Destination_IATA_Request = "NA" || IsBlank(Global.User_Destination_IATA_Request)
+          actions:
+            - kind: Question
+              id: question_251Trk
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var3
+              prompt: Please provide the destination city or airport for the shipment.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_x2Xku1
+              input:
+                binding:
+                  UserInput: =Topic.Var3
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetDestinationAgain
+
+              aIModelId: 4adafea9-929d-4568-b2e4-ac8446070aaf
+
+            - kind: ConditionGroup
+              id: conditionGroup_7G1zmE
+              conditions:
+                - id: conditionItem_UKMBJn
+                  condition: =Topic.GetDestinationAgain.structuredOutput.structuredOutput.destination_city_code = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_4RrJB2
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var3
+                      prompt: Sorry, I couldn’t identify the Destination. Please provide the Arrival city or airport
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: lyjwOM
+                      actionId: invokeAIBuilderModelAction_x2Xku1
+
+            - kind: SetVariable
+              id: setVariable_YPJ89W
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.GetDestinationAgain.structuredOutput.structuredOutput.destination_city_code
+
+            - kind: SetVariable
+              id: setVariable_1F06jS
+              variable: Global.User_Destination_Request
+              value: =Topic.GetDestinationAgain.structuredOutput.structuredOutput.destination_city
+
+    - kind: ConditionGroup
+      id: conditionGroup_B4atm3
+      conditions:
+        - id: conditionItem_uMdceY
+          condition: =Global.UserRequestDateWithT = "NA" || IsBlank(Global.UserRequestDateWithT)
+          actions:
+            - kind: Question
+              id: question_rx0oiD
+              interruptionPolicy:
+                allowInterruption: true
+
+              variable: init:Topic.Var4
+              prompt: Kindly provide the shipment date.
+              entity: StringPrebuiltEntity
+
+            - kind: InvokeAIBuilderModelAction
+              id: invokeAIBuilderModelAction_7fLSdS
+              input:
+                binding:
+                  TodaysDate: =Global.TodayDateTime
+                  UserInput: =Topic.Var4
+
+              output:
+                binding:
+                  predictionOutput: Topic.GetDateAgainResponse
+
+              aIModelId: 5c317f0f-1fc0-4bd6-a56e-6e4f5a36def2
+
+            - kind: ConditionGroup
+              id: conditionGroup_VG0hsU
+              conditions:
+                - id: conditionItem_ZXKTpE
+                  condition: =Topic.GetDateAgainResponse.structuredOutput.structuredOutput.departure_date = "NA"
+                  actions:
+                    - kind: Question
+                      id: question_3MsJVN
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var4
+                      prompt: Sorry, I couldn’t identify the shipment date. Please provide the dispatch date.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: JhSfUI
+                      actionId: invokeAIBuilderModelAction_7fLSdS
+
+                - id: conditionItem_VwZx1n
+                  condition: =DateValue(Topic.GetDateAgainResponse.structuredOutput.structuredOutput.departure_date) <= Today()
+                  actions:
+                    - kind: Question
+                      id: question_W2pmsr
+                      interruptionPolicy:
+                        allowInterruption: true
+
+                      variable: Topic.Var4
+                      prompt: We can not query for a older date. Try with a current or future date.
+                      entity:
+                        kind: StringPrebuiltEntity
+                        sensitivityLevel: None
+
+                    - kind: GotoAction
+                      id: cfKr6r
+                      actionId: invokeAIBuilderModelAction_7fLSdS
+
+            - kind: SetVariable
+              id: setVariable_TuQLYJ
+              variable: Global.UserRequestDateWithT
+              value: =Topic.GetDateAgainResponse.structuredOutput.structuredOutput.departure_date
+
+    - kind: ConditionGroup
+      id: conditionGroup_rO0y8k
+      conditions:
+        - id: conditionItem_Nw8Y5r
+          condition: =Global.User_Product_Type = "NA" || IsBlank(Global.User_Product_Type)
+          actions:
+            - kind: SetVariable
+              id: setVariable_yEurhH
+              variable: Global.User_Product_Type
+              value: GENERAL
+
+    - kind: ConditionGroup
+      id: conditionGroup_YtqjZa
+      conditions:
+        - id: conditionItem_HWKMv1
+          condition: =Global.User_Commodity_Code = "NA" || IsBlank(Global.User_Commodity_Code)
+          actions:
+            - kind: SetVariable
+              id: setVariable_qfUk2x
+              variable: Global.User_Commodity_Code
+              value: GEN
+
+    - kind: ConditionGroup
+      id: conditionGroup_mLnTRl
+      conditions:
+        - id: conditionItem_dBvrxB
+          condition: =Global.User_SHC_Code = "NA" || IsBlank(Global.User_SHC_Code)
+          actions:
+            - kind: SetVariable
+              id: setVariable_OErb6G
+              variable: Global.User_SHC_Code
+              value: GEN
+
+            - kind: SetVariable
+              id: setVariable_xLIbtF
+              variable: Global.User_Prod_Description
+              value: GENERAL CARGO
+
+    - kind: ConditionGroup
+      id: conditionGroup_hVURJj
+      conditions:
+        - id: conditionItem_3LkHTa
+          condition: =Global.Peices = "NA" || IsBlank(Global.Peices) || Global.Weight = "NA" || IsBlank(Global.Weight)
+
+    - kind: AdaptiveCardPrompt
+      id: NGnhka
+      card: |-
+        {
+          "type": "AdaptiveCard",
+          "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+          "version": "1.5",
+          "body": [
+            {
+              "type": "TextBlock",
+              "text": "Pieces Group Details",
+              "weight": "Bolder",
+              "wrap": true
+            },
+            {
+              "type": "ColumnSet",
+              "columns": [
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "Input.Number",
+                      "id": "TotalPieces",
+                      "label": "Total Pieces",
+                      "placeholder": "Enter number of pieces",
+                      "isRequired": true,
+                      "errorMessage": "Total Peices not entered"
+                    }
+                  ]
+                },
+                {
+                  "type": "Column",
+                  "width": "stretch",
+                  "items": [
+                    {
+                      "type": "Input.Number",
+                      "id": "TotalWeight",
+                      "label": "Total Weight (kg)",
+                      "placeholder": "Enter weight in kg",
+                      "isRequired": true,
+                      "errorMessage": "Total Weight not Entered"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": "Action.Submit",
+              "title": "Submit AWB Information",
+              "style": "positive",
+              "data": {
+                "action": "submit"
+              }
+            }
+          ]
+        }
+      output:
+        binding:
+          action: Topic.action
+          actionSubmitId: Topic.actionSubmitId
+          TotalPieces: Topic.TotalPieces
+          TotalWeight: Topic.TotalWeight
+
+      outputType:
+        properties:
+          action: String
+          actionSubmitId: String
+          TotalPieces: Number
+          TotalWeight: Number
+
+    - kind: SetVariable
+      id: setVariable_9wbQcQ
+      variable: Topic.Length
+      value: 1
+
+    - kind: SetVariable
+      id: setVariable_JdnruB
+      variable: Topic.Width
+      value: 1
+
+    - kind: SetVariable
+      id: setVariable_5B8mkx
+      variable: Topic.Height
+      value: 1
+
+    - kind: SetVariable
+      id: setVariable_YDbo3s
+      variable: Global.User_Date_request
+      value: =Left(Global.UserRequestDateWithT, 10)
+
+    - kind: SetVariable
+      id: setVariable_TvTo5l
+      variable: Global.Peices
+      value: =Text(Topic.TotalPieces)
+
+    - kind: SetVariable
+      id: setVariable_udosCo
+      variable: Global.Weight
+      value: =Text(Topic.TotalWeight)
+
+    - kind: GotoAction
+      id: 2Ipkhb
+      actionId: invokeFlowAction_3kn6Ld
+
+    - kind: Question
+      id: question_Gkm5nT
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.Var5
+      prompt: "To confirm you want to get quote for flight from {Global.User_Origin_IATA_Request} to {Global.User_Destination_IATA_Request} on {Global.User_Date_request}. Product Type: {Global.User_Product_Type} Commodity Code: {Global.User_Commodity_Code}"
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: conditionGroup_iYo95z
+      conditions:
+        - id: conditionItem_0tbHst
+          condition: =Topic.Var5 = true
+
+        - id: conditionItem_Hwzvd3
+          condition: =Topic.Var5 = false
+          actions:
+            - kind: GotoAction
+              id: TCYFny
+              actionId: Ht5fgO
+
+        - id: conditionItem_YInGFZ
+          condition: =IsBlank(Topic.Var5)
+          actions:
+            - kind: BeginDialog
+              id: KPumLK
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: InvokeFlowAction
+      id: invokeFlowAction_3kn6Ld
+      input:
+        binding:
+          boolean: true
+          boolean_1: true
+          number: =Topic.TotalPieces
+          number_1: =Topic.TotalWeight
+          number_2: =Topic.Width
+          number_3: =Topic.Length
+          number_4: =Topic.Height
+          number_5: =Topic.TotalPieces
+          number_6: =Topic.TotalWeight
+          number_7: =(Topic.Width*Topic.Length*Topic.Height*Topic.TotalPieces)/1000000
+          number_8: =Topic.TotalWeight
+          number_9: =Topic.TotalWeight
+          text: =Global.User_Origin_IATA_Request
+          text_1: =Global.User_Destination_IATA_Request
+          text_2: =Global.UserRequestDateWithT
+          text_3: =Global.UserRequestDateWithT
+          text_4: =Global.username
+          text_5: =Global.User_SHC_Code
+          text_6: =Global.User_Product_Type
+          text_7: =Global.User_Commodity_Code
+          text_8: BULK
+
+      output:
+        binding:
+          result: Topic.Result
+          status_code: Topic.Status_code
+
+      flowId: 7b155caa-b8ad-0f18-eec7-dd5aeef40a3f
+
+    - kind: ConditionGroup
+      id: conditionGroup_QeKJcF
+      conditions:
+        - id: conditionItem_pXH98M
+          condition: =Topic.Status_code = "Error"
+          actions:
+            - kind: SendActivity
+              id: sendActivity_PdNKQe
+              activity: "{Topic.Result}. Try again with different outputs."
+
+            - kind: GotoAction
+              id: BNgx8n
+              actionId: setVariable_kRfrip
+
+    - kind: SetVariable
+      id: setVariable_RX2BwN
+      variable: Topic.GetQuotesResponseTable
+      value: =Table(ParseJSON(Topic.Result))
+
+    - kind: Foreach
+      id: foreach_ARP5ux
+      items: =Topic.GetQuotesResponseTable
+      value: init:Topic.CurrentOffer
+      index: init:Topic.LoopIndex1
+      actions:
+        - kind: SetVariable
+          id: setVariable_L7qJur
+          variable: Topic.CurrentOffer1FltNumber
+          value: =Text(Topic.CurrentOffer.FlightNumber)
+
+        - kind: SetVariable
+          id: setVariable_d1SjCr
+          variable: Topic.CurrentOfferFreightAmount
+          value: "=\"Freight Amount: ₹\" & Text(Topic.CurrentOffer.FreightAmount)"
+
+        - kind: SetVariable
+          id: setVariable_408c4y
+          variable: Topic.CurrentOfferOtherCharges
+          value: "=\"Other Charges: ₹\" & Text(Topic.CurrentOffer.TotalOCDC)"
+
+        - kind: SetVariable
+          id: setVariable_H7d6pC
+          variable: Topic.CurrentOfferLastAccept
+          value: |-
+            ="Last Acceptance:" & Day(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) & 
+            Switch(
+                Day(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)),
+                1, "st",
+                2, "nd", 
+                3, "rd",
+                21, "st",
+                22, "nd",
+                23, "rd",
+                31, "st",
+                "th"
+            ) & " " &
+            Text(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime), "mmmm") & " at " &
+            If(
+                Hour(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) = 0, "12am",
+                Hour(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) <= 12,
+                If(Hour(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) = 12, "12pm", Hour(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) & "am"),
+                (Hour(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) - 12) & "pm"
+            )
+
+        - kind: SetVariable
+          id: setVariable_HEj2Mh
+          variable: Topic.CurrentOfferFltDate
+          value: |-
+            ="Flight Date:" & Day(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)) & 
+            Switch(
+                Day(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime)),
+                1, "st",
+                2, "nd", 
+                3, "rd",
+                21, "st",
+                22, "nd",
+                23, "rd",
+                31, "st",
+                "th"
+            ) & " " &
+            Text(DateTimeValue(Topic.CurrentOffer.LatestAcceptanceTime), "mmmm") 
+
+        - kind: SetVariable
+          id: setVariable_Zg3zTM
+          variable: Topic.CurrentOfferDepartureTime
+          value: |-
+            ="Departure:" &
+            If(
+                Hour(DateTimeValue(Topic.CurrentOffer.Departure)) = 0, 
+                "12:" & Text(Minute(DateTimeValue(Topic.CurrentOffer.Departure)), "00") & "am",
+                Hour(DateTimeValue(Topic.CurrentOffer.Departure)) <= 12,
+                If(Hour(DateTimeValue(Topic.CurrentOffer.Departure)) = 12, 
+                   "12:" & Text(Minute(DateTimeValue(Topic.CurrentOffer.Departure)), "00") & "pm", 
+                   Hour(DateTimeValue(Topic.CurrentOffer.Departure)) & ":" & Text(Minute(DateTimeValue(Topic.CurrentOffer.Departure)), "00") & "am"),
+                (Hour(DateTimeValue(Topic.CurrentOffer.Departure)) - 12) & ":" & Text(Minute(DateTimeValue(Topic.CurrentOffer.Departure)), "00") & "pm"
+            )
+
+        - kind: SetVariable
+          id: setVariable_75ZICy
+          variable: Topic.Departure_date_time
+          value: =TimeValue(DateTimeValue(Topic.CurrentOffer.Departure))
+
+        - kind: ConditionGroup
+          id: conditionGroup_cQ4YKU
+          conditions:
+            - id: conditionItem_5LKpSK
+              condition: =Global.UserRequestTimeOfDay = "NA" || IsBlank(Global.UserRequestTimeOfDay) || Global.UserRequestTimeOfDay = "" || Global.UserRequestTimeOfDay = " "
+              actions:
+                - kind: SendActivity
+                  id: kTQidE
+                  activity:
+                    attachments:
+                      - kind: AdaptiveCardTemplate
+                        cardContent: |-
+                          ={
+                            type: "AdaptiveCard",
+                            '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                            version: "1.5",
+                            body: [
+                              {
+                                type: "TextBlock",
+                                text: Topic.CurrentOffer1FltNumber,
+                                size: "Medium",
+                                weight: "Bolder",
+                                color: "Accent",
+                                wrap: true,
+                                spacing: "None"
+                              },
+                              {
+                                type: "ColumnSet",
+                                spacing: "None",
+                                columns: [
+                                  {
+                                    type: "Column",
+                                    width: "stretch",
+                                    items: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferFltDate,
+                                        size: "Small",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    type: "Column",
+                                    width: "stretch",
+                                    items: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferDepartureTime,
+                                        size: "Small",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                type: "ColumnSet",
+                                spacing: "None",
+                                columns: [
+                                  {
+                                    type: "Column",
+                                    width: "stretch",
+                                    items: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferFreightAmount,
+                                        size: "Small",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    type: "Column",
+                                    width: "stretch",
+                                    items: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferOtherCharges,
+                                        size: "Small",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                type: "TextBlock",
+                                text: Topic.CurrentOfferLastAccept,
+                                size: "Small",
+                                color: "Warning",
+                                wrap: true,
+                                spacing: "None"
+                              }
+                            ]
+                          }
+
+            - id: conditionItem_81T3bP
+              condition: =Global.UserRequestTimeOfDay = "Early Morning"
+              actions:
+                - kind: ConditionGroup
+                  id: Dz7zPI
+                  conditions:
+                    - id: wqWkGZ
+                      condition: =Topic.Departure_date_time >= TimeValue("04:01:00") && Topic.Departure_date_time <= TimeValue("08:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: 3Uqcj0
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+            - id: conditionItem_INupB9
+              condition: =Global.UserRequestTimeOfDay = "Morning"
+              actions:
+                - kind: ConditionGroup
+                  id: 1NcgC8
+                  conditions:
+                    - id: liaTjg
+                      condition: =Topic.Departure_date_time >= TimeValue("08:01:00") && Topic.Departure_date_time <= TimeValue("12:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: pr6PVS
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+            - id: conditionItem_LFieL5
+              condition: =Global.UserRequestTimeOfDay = "Afternoon"
+              actions:
+                - kind: ConditionGroup
+                  id: wG8ki7
+                  conditions:
+                    - id: mg2gvk
+                      condition: =Topic.Departure_date_time >= TimeValue("12:01:00") && Topic.Departure_date_time <= TimeValue("16:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: yCzIqk
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+            - id: conditionItem_iSBEW6
+              condition: =Global.UserRequestTimeOfDay = "Evening"
+              actions:
+                - kind: ConditionGroup
+                  id: 6ObHfn
+                  conditions:
+                    - id: p0v5C7
+                      condition: =Topic.Departure_date_time >= TimeValue("16:01:00") && Topic.Departure_date_time <= TimeValue("20:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: B2e5Ur
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+            - id: conditionItem_5uMA4M
+              condition: =Global.UserRequestTimeOfDay = "Night"
+              actions:
+                - kind: ConditionGroup
+                  id: BFP8oN
+                  conditions:
+                    - id: jrGUNi
+                      condition: =Topic.Departure_date_time >= TimeValue("20:01:00") && Topic.Departure_date_time <= TimeValue("24:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: Ln7gXP
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+            - id: conditionItem_QzqO8N
+              condition: =Global.UserRequestTimeOfDay = "Midnight"
+              actions:
+                - kind: ConditionGroup
+                  id: B5k1oj
+                  conditions:
+                    - id: wKlip7
+                      condition: =Topic.Departure_date_time >= TimeValue("00:01:00") && Topic.Departure_date_time <= TimeValue("04:00:00")
+                      actions:
+                        - kind: SendActivity
+                          id: fmrBKS
+                          activity:
+                            attachments:
+                              - kind: AdaptiveCardTemplate
+                                cardContent: |-
+                                  ={
+                                    type: "AdaptiveCard",
+                                    '$schema': "https://adaptivecards.io/schemas/adaptive-card.json",
+                                    version: "1.5",
+                                    body: [
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOffer1FltNumber,
+                                        size: "Medium",
+                                        weight: "Bolder",
+                                        color: "Accent",
+                                        wrap: true,
+                                        spacing: "None"
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFltDate,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferDepartureTime,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "ColumnSet",
+                                        spacing: "None",
+                                        columns: [
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferFreightAmount,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            type: "Column",
+                                            width: "stretch",
+                                            items: [
+                                              {
+                                                type: "TextBlock",
+                                                text: Topic.CurrentOfferOtherCharges,
+                                                size: "Small",
+                                                wrap: true,
+                                                spacing: "None"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        type: "TextBlock",
+                                        text: Topic.CurrentOfferLastAccept,
+                                        size: "Small",
+                                        color: "Warning",
+                                        wrap: true,
+                                        spacing: "None"
+                                      }
+                                    ]
+                                  }
+
+    - kind: Question
+      id: question_IF2OY9
+      interruptionPolicy:
+        allowInterruption: true
+
+      repeatCount: 0
+      variable: init:Topic.Var9
+      prompt: Do you want to make a booking for any of these ?
+      defaultValue: =Blank()
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: conditionGroup_dNd4rZ
+      conditions:
+        - id: conditionItem_pnf12O
+          condition: =Topic.Var9 = true
+          actions:
+            - kind: BeginDialog
+              id: xFUi4T
+              input:
+                binding:
+                  SourceQuickBookingWorkflow: Request_Quote_Workflow
+
+              dialog: crc51_smartbot.topic.Quick_Bookings_API
+
+        - id: conditionItem_z9Bfal
+          condition: =Topic.Var9 = false
+          actions:
+            - kind: BeginDialog
+              id: 3SxwBC
+              dialog: crc51_smartbot.topic.EndofConversation
+
+        - id: conditionItem_qlymi2
+          condition: =IsBlank(Topic.Var9)
+          actions:
+            - kind: BeginDialog
+              id: QW3hZ6
+              dialog: crc51_smartbot.topic.Complete_Intent_Detction_Workflow
+
+    - kind: BeginDialog
+      id: HacmGR
+      dialog: crc51_smartbot.topic.EndofConversation
+
+inputType:
+  properties:
+    Source_Quotes_Flow:
+      displayName: Source_Quotes_Flow
+      description: Source for Request_quote_Workflow
+      type: String
+
+outputType: {}

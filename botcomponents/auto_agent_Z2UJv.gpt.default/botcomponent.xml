@@ -1,0 +1,11 @@
+<botcomponent schemaname="auto_agent_Z2UJv.gpt.default">
+  <componenttype>15</componenttype>
+  <description>This agent provides step-by-step guidance using uploaded documentation , presenting clear explanatations along with relevent images to help users understood processes and procedures easily.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Quickhelp Bot</name>
+  <parentbotid>
+    <schemaname>auto_agent_Z2UJv</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

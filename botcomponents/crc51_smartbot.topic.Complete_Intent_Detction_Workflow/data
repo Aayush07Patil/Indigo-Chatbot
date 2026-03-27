@@ -1,0 +1,457 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent: {}
+  actions:
+    - kind: SetVariable
+      id: setVariable_ztwglG
+      variable: Global.UserRequestTimeOfDay
+      value: =" "
+
+    - kind: ConditionGroup
+      id: conditionGroup_0zQkr4
+      conditions:
+        - id: conditionItem_5uUOcE
+          condition: =Global.AgentRole = "AGTEXEC" || Global.AgentRole = "AGTMGR"
+
+    - kind: InvokeAIBuilderModelAction
+      id: invokeAIBuilderModelAction_VbvKtd
+      input:
+        binding:
+          Today_27s_20Date: =Global.TodayDateTime
+          UserInput: =System.LastMessage.Text
+
+      output:
+        binding:
+          predictionOutput: Topic.IntentDetection
+
+      aIModelId: 7d4f5f5b-8a22-4221-9ca5-90cf884dbd1e
+
+    - kind: ConditionGroup
+      id: conditionGroup_CbgbjU
+      conditions:
+        - id: conditionItem_0yufaA
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.AWB_Number <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_n5gp7H
+              variable: Global.UserRequestAWBNumber
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.AWB_Number
+
+      elseActions:
+        - kind: SetVariable
+          id: setVariable_bAVxRk
+          variable: Global.UserRequestAWBNumber
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_L5IFFt
+      conditions:
+        - id: conditionItem_sN4LYZ
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.AWB_Prefix <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_X5siRa
+              variable: Global.UserRequestAWBPrefix
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.AWB_Prefix
+
+      elseActions:
+        - kind: SetVariable
+          id: setVariable_fzGPIk
+          variable: Global.UserRequestAWBPrefix
+          value: ="312"
+
+    - kind: ConditionGroup
+      id: conditionGroup_UFUSop
+      conditions:
+        - id: conditionItem_wMmAwE
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.FlightNumber <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_besBbw
+              variable: Global.UserRequestFlightNumber
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.FlightNumber
+
+      elseActions:
+        - kind: SetVariable
+          id: setVariable_wUnMvW
+          variable: Global.UserRequestFlightNumber
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_uAQ6iX
+      conditions:
+        - id: conditionItem_FZxO0D
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Pcs <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_X9lWNK
+              variable: Global.Peices
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.Pcs
+
+      elseActions:
+        - kind: SetVariable
+          id: setVariable_y6IToz
+          variable: Global.Peices
+          value: NA
+
+    - kind: ConditionGroup
+      id: hj8o6z
+      conditions:
+        - id: bSmJ2U
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.ProductType <> "NA"
+          actions:
+            - kind: SetVariable
+              id: eBUhRY
+              variable: Global.User_Product_Type
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.ProductType
+
+      elseActions:
+        - kind: SetVariable
+          id: setVariable_fRH7cz
+          variable: Global.User_Product_Type
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_pAixJr
+      conditions:
+        - id: conditionItem_cMVnhY
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Time_of_day <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_dN0428
+              variable: Global.UserRequestTimeOfDay
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.Time_of_day
+
+      elseActions:
+        - kind: SetVariable
+          id: 9CPgtD
+          variable: Global.UserRequestTimeOfDay
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_si6ycl
+      conditions:
+        - id: conditionItem_qNiTlg
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Weight <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_6mFy1C
+              variable: Global.Weight
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.Weight
+
+      elseActions:
+        - kind: SetVariable
+          id: G0VOaV
+          variable: Global.Weight
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_bi3MPt
+      conditions:
+        - id: conditionItem_ZZmeX4
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.day_after_departure_date <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_cFq54u
+              variable: Global.UserRequestDayAfterDeparture
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.day_after_departure_date
+
+      elseActions:
+        - kind: SetVariable
+          id: 83NO6v
+          variable: Global.UserRequestDayAfterDeparture
+          value: NA
+
+    - kind: ConditionGroup
+      id: dLN4m7
+      conditions:
+        - id: QWYHi2
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_city <> "NA"
+          actions:
+            - kind: SetVariable
+              id: q3wpwl
+              variable: Global.User_Origin_Request
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_city
+
+      elseActions:
+        - kind: SetVariable
+          id: 0vrckE
+          variable: Global.User_Origin_Request
+          value: NA
+
+    - kind: ConditionGroup
+      id: VmVxLg
+      conditions:
+        - id: Wm199P
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_city_code <> "NA"
+          actions:
+            - kind: SetVariable
+              id: brYIkN
+              variable: Global.User_Origin_IATA_Request
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_city_code
+
+      elseActions:
+        - kind: SetVariable
+          id: kqDx11
+          variable: Global.User_Origin_IATA_Request
+          value: NA
+
+    - kind: ConditionGroup
+      id: cUfmDr
+      conditions:
+        - id: pmGmpg
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_date <> "NA"
+          actions:
+            - kind: SetVariable
+              id: 67RedV
+              variable: Global.User_Date_request
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_date
+
+      elseActions:
+        - kind: SetVariable
+          id: fDvJUd
+          variable: Global.User_Date_request
+          value: NA
+
+    - kind: ConditionGroup
+      id: qxzzS2
+      conditions:
+        - id: ISngpx
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.destination_city <> "NA"
+          actions:
+            - kind: SetVariable
+              id: npy0vv
+              variable: Global.User_Destination_Request
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.destination_city
+
+      elseActions:
+        - kind: SetVariable
+          id: zd2mAr
+          variable: Global.User_Destination_Request
+          value: NA
+
+    - kind: ConditionGroup
+      id: w0RQcC
+      conditions:
+        - id: XPtKmU
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.destination_city_code <> "NA"
+          actions:
+            - kind: SetVariable
+              id: rl8otZ
+              variable: Global.User_Destination_IATA_Request
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.destination_city_code
+
+      elseActions:
+        - kind: SetVariable
+          id: WbIMVj
+          variable: Global.User_Destination_IATA_Request
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_vkmx7o
+      conditions:
+        - id: conditionItem_voSrme
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_date_with_T <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_fmEKi6
+              variable: Global.UserRequestDateWithT
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.departure_date_with_T
+
+      elseActions:
+        - kind: SetVariable
+          id: Y9RSWM
+          variable: Global.UserRequestDateWithT
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_Ke2Y4n
+      conditions:
+        - id: conditionItem_AoWci5
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.ProductType <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_LivlvZ
+              variable: Global.User_Product_Type
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.ProductType
+
+      elseActions:
+        - kind: SetVariable
+          id: YxNJp9
+          variable: Global.User_Product_Type
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_7sl9FB
+      conditions:
+        - id: conditionItem_SZfi62
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.CommodityCode <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_ASQz0X
+              variable: Global.User_Commodity_Code
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.CommodityCode
+
+      elseActions:
+        - kind: SetVariable
+          id: 2O7V4S
+          variable: Global.User_Commodity_Code
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_mrT3fc
+      conditions:
+        - id: conditionItem_dhijpo
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.ShcCode <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_GznvdC
+              variable: Global.User_SHC_Code
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.ShcCode
+
+      elseActions:
+        - kind: SetVariable
+          id: FZNpXu
+          variable: Global.User_SHC_Code
+          value: NA
+
+    - kind: ConditionGroup
+      id: conditionGroup_C6IyyP
+      conditions:
+        - id: conditionItem_pq8jW6
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.ProdDesc <> "NA"
+          actions:
+            - kind: SetVariable
+              id: setVariable_hka2OO
+              variable: Global.User_Prod_Description
+              value: =Topic.IntentDetection.structuredOutput.structuredOutput.ProdDesc
+
+      elseActions:
+        - kind: SetVariable
+          id: WXvKQ8
+          variable: Global.User_Prod_Description
+          value: NA
+
+    - kind: ConditionGroup
+      id: L6U3I2
+      conditions:
+        - id: KjbKFA
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Intent = "Get Flights"
+          actions:
+            - kind: ConditionGroup
+              id: conditionGroup_fONu9Z
+              conditions:
+                - id: conditionItem_b9hAcn
+                  condition: =Global.AvailableFlights_valid = true
+
+              elseActions:
+                - kind: SendActivity
+                  id: sendActivity_Pby7h8
+                  activity: Sorry I Can't help you with that
+
+                - kind: BeginDialog
+                  id: w66Iif
+                  dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: BeginDialog
+              id: 1P8MGk
+              input:
+                binding:
+                  Source_GetFlightsWorkflow: Complete_Intent_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Get_Flights_API_Workflow
+
+        - id: conditionItem_n02AOI
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Intent = "Booking"
+          actions:
+            - kind: ConditionGroup
+              id: cUUf8O
+              conditions:
+                - id: 88N0uG
+                  condition: =Global.QuickBooking_valid = true
+
+              elseActions:
+                - kind: SendActivity
+                  id: Gdlov3
+                  activity: Sorry I Can't help you with that
+
+                - kind: BeginDialog
+                  id: lHr3Kk
+                  dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: BeginDialog
+              id: vdE3CF
+              input:
+                binding:
+                  SourceQuickBookingWorkflow: Complete_Intent_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Quick_Bookings_API
+
+        - id: conditionItem_I7pfZ7
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Intent = "Quotes"
+          actions:
+            - kind: ConditionGroup
+              id: IOubSf
+              conditions:
+                - id: i4azHo
+                  condition: =Global.GetQuotes_valid = true
+
+              elseActions:
+                - kind: SendActivity
+                  id: zy0NI5
+                  activity: Sorry I Can't help you with that
+
+                - kind: BeginDialog
+                  id: KBSH2x
+                  dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: BeginDialog
+              id: WCdWd4
+              input:
+                binding:
+                  Source_Quotes_Flow: Complete_Intent_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Quotes_API_Workdlow
+
+        - id: conditionItem_JeYGyz
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Intent = "Tracking"
+          actions:
+            - kind: ConditionGroup
+              id: wSZkAp
+              conditions:
+                - id: OSXmPo
+                  condition: =Global.TrackAWB_valid = true
+
+              elseActions:
+                - kind: SendActivity
+                  id: 2fr26b
+                  activity: Sorry I Can't help you with that
+
+                - kind: BeginDialog
+                  id: OAzq2y
+                  dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+            - kind: BeginDialog
+              id: ZItLMU
+              input:
+                binding:
+                  SourceTrackAWB: Complete_Intent_Detection_Workflow
+
+              dialog: crc51_smartbot.topic.Track-AWB_API_Call
+              output:
+                binding:
+                  LastActivity: Topic.LastActivity
+                  LastActivityPrompt: Topic.LastActivityPrompt
+                  TrackingDetails: Topic.TrackingDetails
+
+        - id: conditionItem_N575jU
+          condition: =Topic.IntentDetection.structuredOutput.structuredOutput.Intent = "NA"
+          actions:
+            - kind: BeginDialog
+              id: pkarYx
+              dialog: crc51_smartbot.topic.Create_Answers_With_KB_Workflow
+
+inputType: {}
+outputType: {}

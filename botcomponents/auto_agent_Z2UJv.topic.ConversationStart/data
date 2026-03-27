@@ -1,0 +1,29 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SetVariable
+      id: setVariable_n3gdQc
+      variable: Topic.Var1
+      value: =System.Activity.Text
+
+    - kind: Question
+      id: question_iQQd3i
+      interruptionPolicy:
+        allowInterruption: true
+
+      variable: init:Topic.Var2
+      prompt: Ask me what you need
+      entity: StringPrebuiltEntity
+
+    - kind: BeginDialog
+      id: jD4D7X
+      input:
+        binding:
+          Receivevaluesfromcallingagents: =Topic.Var1
+
+      dialog: auto_agent_Z2UJv.topic.Search
+      output:
+        binding:
+          FinalMessage: Topic.FinalMessage

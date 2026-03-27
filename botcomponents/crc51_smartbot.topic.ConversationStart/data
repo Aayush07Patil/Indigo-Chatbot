@@ -1,0 +1,176 @@
+kind: AdaptiveDialog
+modelDescription: When converstaion starts
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: ConditionGroup
+      id: errorHandler
+      conditions:
+        - id: tryInitialize
+          condition: =true
+          actions:
+            - kind: SetVariable
+              id: setVariable_4P9ozU
+              variable: Global.ClientUID
+              value: 6B77C193-6CAC-4CD9-9850-672ACC096030
+
+            - kind: SetVariable
+              id: setVariable_H30vV0
+              variable: Global.ClientKey
+              value: B394FEE3-EBD0-44EC-AA78-29094CD56948
+
+            - kind: SetVariable
+              id: setVariable_mQ6wp7
+              variable: Global.AppId
+              value: EX
+
+            - kind: SetVariable
+              id: setVariable_RZmcAh
+              variable: Global.DeviceId
+              value: 12345678
+
+            - kind: ConditionGroup
+              id: checkFlowAvailable
+              conditions:
+                - id: flowExists
+                  condition: =!IsBlank(Global.DeviceId)
+                  actions:
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_KVnr1P
+                      input:
+                        binding:
+                          number: =Global.DeviceId
+                          text: =Global.ClientUID
+                          text_1: =Global.ClientKey
+                          text_2: =Global.AppId
+
+                      output:
+                        binding:
+                          status: Topic.Status
+
+                      flowId: 741f77fa-a246-9d98-244b-c0edfc7ce2d5
+
+              elseActions:
+                - kind: SetVariable
+                  id: setFallbackToken
+                  variable: Global.TokenNumber
+                  value: "0"
+
+            - kind: ConditionGroup
+              id: checkStatusResponse
+              conditions:
+                - id: statusValid
+                  condition: =!IsBlank(Topic.Status) && !IsError(Topic.Status)
+                  actions:
+                    - kind: SetVariable
+                      id: setVariable_MWUdO2
+                      variable: Global.TokenNumber
+                      value: =Text(First(ParseJSON(Mid(Topic.Status, Find("RESULT_START:", Topic.Status) + 13, Find(":RESULT_END", Topic.Status) - Find("RESULT_START:", Topic.Status) - 13)).Table).TokenNumber)
+
+              elseActions:
+                - kind: SetVariable
+                  id: setFallbackToken2
+                  variable: Global.TokenNumber
+                  value: "0"
+
+            - kind: ConditionGroup
+              id: checkSecondFlow
+              conditions:
+                - id: secondFlowReady
+                  condition: =!IsBlank(Global.TokenNumber)
+                  actions:
+                    - kind: InvokeFlowAction
+                      id: invokeFlowAction_vRk7zc
+                      input:
+                        binding:
+                          text: =Global.username
+                          text_1: =Global.password
+                          text_2: =Global.Station
+                          text_3: =Global.TokenNumber
+                          text_4: =Global.AppId
+
+                      output:
+                        binding:
+                          output: Topic.Output
+
+                      flowId: 43187c3c-4e83-f011-b4cc-6045bda590e0
+
+            - kind: ConditionGroup
+              id: checkOutputResponse
+              conditions:
+                - id: outputValid
+                  condition: =!IsBlank(Topic.Output) && !IsError(Topic.Output)
+                  actions:
+                    - kind: SetVariable
+                      id: setVariable_cIswie
+                      variable: Global.UserAgentCode
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).AgentCode)
+
+                    - kind: SetVariable
+                      id: setVariable_gvp8f0
+                      variable: Global.SessionID
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).SessionID)
+
+                    - kind: SetVariable
+                      id: setVariable_hTp7qu
+                      variable: Global.AgentRole
+                      value: =Text(First(ParseJSON(Mid(Topic.Output, Find("RESULT_START:", Topic.Output) + 13, Find(":RESULT_END", Topic.Output) - Find("RESULT_START:", Topic.Output) - 13)).Table).RoleType)
+
+                    - kind: SetVariable
+                      id: setVariable_r9rLVY
+                      variable: Global.CleanResponse
+                      value: |-
+                        =Mid(
+                            Topic.Output,
+                            Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"),
+                            Find(":RESULT_END", Topic.Output) - 
+                            (Find("RESULT_START:", Topic.Output) + Len("RESULT_START:"))
+                        )
+
+                    - kind: ConditionGroup
+                      id: conditionGroup_85vlaB
+                      conditions:
+                        - id: conditionItem_9wquDx
+                          condition: =CountRows(ParseJSON(Global.CleanResponse).Table1) = 0
+                          actions:
+                            - kind: SetVariable
+                              id: setVariable_aXTg5v
+                              variable: Global.AgentTools
+                              value: =Blank()
+
+                      elseActions:
+                        - kind: SetVariable
+                          id: dhQBwc
+                          variable: Global.AgentTools
+                          value: |-
+                            =ForAll(
+                                ParseJSON(Global.CleanResponse).Table1,
+                                {
+                                    tool_id: Text(ThisRecord.menu_name),
+                                    DisplayName: Text(ThisRecord.menu_name)
+                                }
+                            )
+
+            - kind: SendActivity
+              id: sendMessage_M0LuhV
+              activity: Hello, I'm SmartBot, I'm here to help you.
+
+            - kind: SetVariable
+              id: setVariable_FVw9EE
+              variable: Topic.offset
+              value: =System.Conversation.LocalTimeZoneOffset
+
+            - kind: SetVariable
+              id: setVariable_idf1B7
+              variable: Global.TodayDateTime
+              value: =Text((DateAdd(Now(), Topic.offset)))
+
+            - kind: SetVariable
+              id: setVariable_QejhHW
+              variable: Global.FlightNumberAsked
+              value: false
+
+            - kind: BeginDialog
+              id: BXASUo
+              dialog: crc51_smartbot.topic.Request_Detection_Workflow

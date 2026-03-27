@@ -1,0 +1,56 @@
+kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Goodbye
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Bye
+      - Bye for now
+      - Bye now
+      - Good bye
+      - No thank you. Goodbye.
+      - See you later
+
+  actions:
+    - kind: Question
+      id: question_zf2HhP
+      variable: Topic.EndConversation
+      prompt: Thanks for connecting with Smartbot for your questions and issues. At any time, if you wish to create a ticket in our system, please send an email to skcs@smartkargo.com with your tracking number and describe the issue. Is there anything else, I can help you with ?
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: condition_DGc1Wy
+      conditions:
+        - id: condition_DGc1Wy-item-0
+          condition: =Topic.EndConversation = false
+          actions:
+            - kind: ClearAllVariables
+              id: ZHgxai
+
+            - kind: SendActivity
+              id: sendActivity_k43OGu
+              activity: Thanks for your time and patience. Goodbye!
+
+            - kind: EndConversation
+              id: Ktvrwz
+
+        - id: condition_DGc1Wy-item-1
+          condition: =Topic.EndConversation = true
+          actions:
+            - kind: ClearAllVariables
+              id: L4G96Y
+
+            - kind: BeginDialog
+              id: AKG6XO
+              dialog: crc51_smartbot.topic.Request_Detection_Workflow
+
+      elseActions:
+        - kind: ClearAllVariables
+          id: 7WFGls
+
+        - kind: BeginDialog
+          id: 0sKKXr
+          dialog: crc51_smartbot.topic.Quotes_API_Workdlow
